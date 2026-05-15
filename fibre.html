@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optical Fibre Simulation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .fibre-page{
+            min-height:100vh;
+            padding:120px 8%;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:50px;
+        }
+
+        .experiment-box{
+            width:100%;
+            max-width:1200px;
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:30px;
+            padding:40px;
+            backdrop-filter:blur(12px);
+        }
+
+        .experiment-box h2{
+            color:#00ffff;
+            margin-bottom:20px;
+            font-size:2.5rem;
+        }
+
+        .experiment-box p{
+            line-height:1.8;
+            color:#d4d4d4;
+        }
+
+        .simulation-area{
+            width:100%;
+            height:400px;
+            border-radius:20px;
+            background:#08111f;
+            position:relative;
+            overflow:hidden;
+            margin-top:30px;
+            border:1px solid rgba(255,255,255,0.1);
+        }
+
+        .fibre{
+            position:absolute;
+            width:80%;
+            height:120px;
+            background:linear-gradient(to right,#0ff,#0088ff);
+            top:50%;
+            left:10%;
+            transform:translateY(-50%);
+            border-radius:70px;
+            box-shadow:0 0 40px rgba(0,255,255,0.5);
+        }
+
+        .laser-svg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+}
+
+.laser-path{
+    fill:none;
+    stroke:#ff004c;
+    stroke-width:6;
+    stroke-linecap:round;
+
+    filter:drop-shadow(0 0 12px #ff004c);
+
+    stroke-dasharray:1800;
+    stroke-dashoffset:1800;
+
+    animation:laserFlow 4s linear infinite;
+
+    stroke-linejoin:round;
+}
+
+@keyframes laserFlow{
+
+    to{
+        stroke-dashoffset:0;
+    }
+
+}
+
+        .laser{
+            position:absolute;
+            width:220px;
+            height:4px;
+            background:#ff004c;
+            top:50%;
+            left:-100px;
+            transform:rotate(15deg);
+            transform-origin:left center;
+            box-shadow:0 0 25px #ff004c;
+            animation:laserMove 3s infinite linear;
+        }
+
+        .controls{
+            margin-top:40px;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:30px;
+        }
+
+        .input-box{
+            display:flex;
+            flex-direction:column;
+        }
+
+        .input-box label{
+            margin-bottom:10px;
+            color:#00ffff;
+        }
+
+        .input-box input{
+            padding:14px;
+            border:none;
+            border-radius:15px;
+            background:#111827;
+            color:white;
+            font-size:1rem;
+            outline:none;
+        }
+
+        .results{
+            margin-top:40px;
+            display:flex;
+            flex-direction:column;
+            gap:20px;
+        }
+
+        .result-card{
+            background:rgba(0,255,255,0.08);
+            padding:20px;
+            border-radius:20px;
+            border:1px solid rgba(0,255,255,0.2);
+        }
+
+        .formula{
+            margin-top:30px;
+            font-size:1.2rem;
+            color:#00ffff;
+        }
+
+        .back-btn{
+            margin-top:20px;
+            display:inline-block;
+            padding:12px 24px;
+            background:#00ffff;
+            color:black;
+            border-radius:30px;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        @media(max-width:768px){
+
+            .controls{
+                grid-template-columns:1fr;
+            }
+
+            .experiment-box h2{
+                font-size:2rem;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <div class="fibre-page">
+
+        <div class="experiment-box">
+
+            <h2>Optical Fibre Numerical Aperture Simulation</h2>
+
+            <p>
+                This experiment demonstrates total internal reflection in optical fibres.
+                The simulation visualizes laser propagation and calculates Numerical Aperture
+                and Acceptance Angle using refractive index values.
+            </p>
+
+            <div class="formula">
+                NA = √(n₁² - n₂²)
+            </div>
+
+            <div class="simulation-area">
+
+                <div class="fibre"></div>
+
+                <svg class="laser-svg" viewBox="0 0 1000 300">
+
+    <polyline
+        points="
+120,150
+220,90
+340,210
+460,90
+580,210
+700,90
+820,210
+940,90
+"
+        class="laser-path"
+    />
+
+</svg>
+
+            </div>
+
+            <div class="controls">
+
+                <div class="input-box">
+                    <label>Core Refractive Index (n₁)</label>
+
+                    <input type="number" id="n1" value="1.5" step="0.01">
+                </div>
+
+                <div class="input-box">
+                    <label>Cladding Refractive Index (n₂)</label>
+
+                    <input type="number" id="n2" value="1.4" step="0.01">
+                </div>
+
+            </div>
+
+            <div class="results">
+
+                <div class="result-card">
+                    Numerical Aperture:
+                    <span id="naResult">0</span>
+                </div>
+
+                <div class="result-card">
+                    Acceptance Angle:
+                    <span id="angleResult">0</span>°
+                </div>
+
+            </div>
+            
+<!-- Premium Virtual Lab Manual -->
+
+<div class="lab-container">
+
+    <!-- Aim -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Aim
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content active">
+
+            <p>
+                To determine the Numerical Aperture and Acceptance Angle
+                of an Optical Fibre using refractive index values.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Apparatus -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Apparatus
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <ul>
+                <li>Optical Fibre Cable</li>
+                <li>Laser Source</li>
+                <li>Detector Screen</li>
+                <li>Power Supply</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Theory -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Theory
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <p>
+                Optical fibres work on the principle of Total Internal Reflection.
+                When light travels from denser to rarer medium at an angle greater
+                than critical angle, the light reflects internally and propagates
+                through the fibre core.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Formula -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Formula
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content active">
+
+            <p>
+                NA = √(n₁² − n₂²)
+            </p>
+
+            <p>
+                Acceptance Angle = sin⁻¹(NA)
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Procedure -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Procedure
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <ul>
+                <li>Enter refractive index of core and cladding.</li>
+                <li>Observe laser propagation through fibre.</li>
+                <li>Calculate Numerical Aperture.</li>
+                <li>Analyze Acceptance Angle.</li>
+                <li>Study effect of refractive index variation.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Observation Table -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Observation Table
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <table class="obs-table">
+
+                <tr>
+                    <th>n₁</th>
+                    <th>n₂</th>
+                    <th>NA</th>
+                    <th>Acceptance Angle</th>
+                </tr>
+
+                <tr>
+                    <td>1.50</td>
+                    <td>1.40</td>
+                    <td>0.54</td>
+                    <td>32°</td>
+                </tr>
+
+                <tr>
+                    <td>1.48</td>
+                    <td>1.42</td>
+                    <td>0.42</td>
+                    <td>24°</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Applications -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Real-Life Applications
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <ul>
+                <li>Internet communication systems</li>
+                <li>Medical endoscopy</li>
+                <li>High-speed data transmission</li>
+                <li>Military communication</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Conclusion -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Conclusion
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <p>
+                The experiment successfully demonstrates Total Internal Reflection
+                and shows the relationship between refractive indices,
+                Numerical Aperture, and Acceptance Angle.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+            <a href="index.html" class="back-btn">
+                ← Back to Homepage
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const n1Input = document.getElementById('n1');
+        const n2Input = document.getElementById('n2');
+
+        const naResult = document.getElementById('naResult');
+        const angleResult = document.getElementById('angleResult');
+
+        function calculateNA(){
+
+            const n1 = parseFloat(n1Input.value);
+            const n2 = parseFloat(n2Input.value);
+
+            if(n1 > n2){
+
+                const na = Math.sqrt((n1*n1) - (n2*n2));
+
+                const angle =
+                Math.asin(na) * (180 / Math.PI);
+
+                naResult.textContent = na.toFixed(3);
+
+                angleResult.textContent =
+                angle.toFixed(2);
+
+            }
+
+            else{
+
+                naResult.textContent =
+                "Invalid Values";
+
+                angleResult.textContent =
+                "--";
+
+            }
+
+        }
+
+        n1Input.addEventListener('input', calculateNA);
+
+        n2Input.addEventListener('input', calculateNA);
+
+        calculateNA();
+
+    </script>
+<script>
+
+    const accordions =
+    document.querySelectorAll('.lab-accordion');
+
+    accordions.forEach((accordion)=>{
+
+        const header =
+        accordion.querySelector('.lab-header');
+
+        const content =
+        accordion.querySelector('.lab-content');
+
+        const arrow =
+        accordion.querySelector('.arrow');
+
+        header.addEventListener('click',()=>{
+
+            content.classList.toggle('active');
+
+            arrow.classList.toggle('rotate');
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

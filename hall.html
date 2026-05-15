@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hall Effect Simulation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .hall-page{
+            min-height:100vh;
+            padding:120px 8%;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:50px;
+        }
+
+        .hall-box{
+            width:100%;
+            max-width:1200px;
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:30px;
+            padding:40px;
+            backdrop-filter:blur(12px);
+        }
+
+        .hall-box h2{
+            color:#00ffff;
+            font-size:2.5rem;
+            margin-bottom:20px;
+        }
+
+        .hall-box p{
+            line-height:1.8;
+            color:#d0d0d0;
+        }
+
+        .formula{
+            margin-top:30px;
+            color:#00ffff;
+            font-size:1.2rem;
+        }
+
+        /* Simulation */
+
+        .simulation-area{
+            width:100%;
+            height:420px;
+            background:#08111f;
+            border-radius:25px;
+            position:relative;
+            overflow:hidden;
+            margin-top:35px;
+            border:1px solid rgba(255,255,255,0.1);
+        }
+
+        .semiconductor{
+            position:absolute;
+            width:75%;
+            height:180px;
+            background:linear-gradient(to right,#1d4ed8,#06b6d4);
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            border-radius:25px;
+            box-shadow:0 0 35px rgba(0,255,255,0.35);
+        }
+
+        /* Electrons */
+
+        .electron{
+            position:absolute;
+            width:12px;
+            height:12px;
+            background:#00ffff;
+            border-radius:50%;
+            box-shadow:0 0 15px #00ffff;
+            animation:moveElectron linear infinite;
+        }
+
+.electron1{
+    top:35%;
+    left:-5%;
+    animation-duration:4s;
+}
+
+.electron2{
+    top:50%;
+    left:-15%;
+    animation-duration:5s;
+}
+
+.electron3{
+    top:65%;
+    left:-10%;
+    animation-duration:6s;
+}
+
+.electron4{
+    top:42%;
+    left:-25%;
+    animation-duration:4.5s;
+}
+
+.electron5{
+    top:58%;
+    left:-30%;
+    animation-duration:5.5s;
+}
+
+        @keyframes moveElectron{
+
+            from{
+                transform:translateX(0);
+            }
+
+            to{
+                transform:translateX(1200px);
+            }
+
+        }
+
+        /* Magnetic Field */
+
+        .field{
+            position:absolute;
+            color:#ff004c;
+            font-size:2rem;
+            font-weight:bold;
+            animation:pulse 1.5s infinite;
+        }
+
+        .field1{
+            top:20px;
+            left:50%;
+        }
+
+        .field2{
+            bottom:20px;
+            left:50%;
+        }
+
+        @keyframes pulse{
+
+            0%{
+                opacity:0.5;
+            }
+
+            50%{
+                opacity:1;
+            }
+
+            100%{
+                opacity:0.5;
+            }
+
+        }
+
+        /* Voltage Indicators */
+
+        .voltage-top{
+            position:absolute;
+            top:110px;
+            right:100px;
+            color:#00ff99;
+            font-size:1.5rem;
+            font-weight:bold;
+        }
+
+        .voltage-bottom{
+            position:absolute;
+            bottom:110px;
+            right:100px;
+            color:#ff004c;
+            font-size:1.5rem;
+            font-weight:bold;
+        }
+
+        /* Controls */
+
+        .controls{
+            margin-top:40px;
+            display:grid;
+            grid-template-columns:1fr 1fr 1fr;
+            gap:25px;
+        }
+
+        .input-box{
+            display:flex;
+            flex-direction:column;
+        }
+
+        .input-box label{
+            color:#00ffff;
+            margin-bottom:10px;
+        }
+
+        .input-box input{
+            padding:14px;
+            border:none;
+            border-radius:15px;
+            background:#111827;
+            color:white;
+            font-size:1rem;
+            outline:none;
+        }
+
+        /* Results */
+
+        .results{
+            margin-top:40px;
+        }
+
+        .result-card{
+            background:rgba(0,255,255,0.08);
+            padding:22px;
+            border-radius:20px;
+            border:1px solid rgba(0,255,255,0.2);
+            font-size:1.1rem;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:30px;
+            padding:12px 24px;
+            background:#00ffff;
+            color:black;
+            border-radius:30px;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        @media(max-width:768px){
+
+            .controls{
+                grid-template-columns:1fr;
+            }
+
+            .hall-box h2{
+                font-size:2rem;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <div class="hall-page">
+
+        <div class="hall-box">
+
+            <h2>Hall Effect Simulation</h2>
+
+            <p>
+                This simulation demonstrates the Hall Effect in semiconductors.
+                Moving charge carriers experience force in the presence of magnetic
+                field, generating Hall voltage across the material.
+            </p>
+
+            <div class="formula">
+                Vₕ = BI / net
+            </div>
+
+            <!-- Simulation -->
+
+            <div class="simulation-area">
+
+                <div class="semiconductor"></div>
+
+                <div class="electron electron1"></div>
+                <div class="electron electron2"></div>
+                <div class="electron electron3"></div>
+                <div class="electron electron4"></div>
+                <div class="electron electron5"></div>
+
+                <div class="field field1">↑ B</div>
+                <div class="field field2">↑ B</div>
+
+                <div class="voltage-top">+ Vₕ</div>
+                <div class="voltage-bottom">- Vₕ</div>
+
+            </div>
+
+            <!-- Inputs -->
+
+            <div class="controls">
+
+                <div class="input-box">
+                    <label>Magnetic Field (B)</label>
+
+                    <input type="number" id="bField" value="0.5" step="0.1">
+                </div>
+
+                <div class="input-box">
+                    <label>Current (I)</label>
+
+                    <input type="number" id="current" value="2" step="0.1">
+                </div>
+
+                <div class="input-box">
+                    <label>Thickness (t)</label>
+
+                    <input type="number" id="thickness" value="0.01" step="0.01">
+                </div>
+
+            </div>
+
+            <!-- Results -->
+
+            <div class="results">
+
+                <div class="result-card">
+                    Hall Voltage:
+                    <span id="hallVoltage">0</span> V
+                </div>
+
+            </div>
+
+            <!-- Premium Virtual Lab Manual -->
+
+<div class="lab-container">
+
+    <!-- Aim -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Aim
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content active">
+
+            <p>
+                To study the Hall Effect in semiconductors and determine
+                the Hall Voltage generated due to magnetic field.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Apparatus -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Apparatus
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <ul>
+                <li>Semiconductor Sample</li>
+                <li>Electromagnet</li>
+                <li>Current Source</li>
+                <li>Voltmeter</li>
+                <li>Hall Probe</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Theory -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Theory
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <p>
+                When a current carrying semiconductor is placed in a magnetic field,
+                charge carriers experience Lorentz force and accumulate on opposite
+                sides, generating Hall Voltage across the material.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Formula -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Formula
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content active">
+
+            <p>
+                Vₕ = BI / net
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Procedure -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Procedure
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <ul>
+                <li>Apply current through semiconductor.</li>
+                <li>Apply magnetic field perpendicular to current.</li>
+                <li>Observe movement of charge carriers.</li>
+                <li>Measure Hall Voltage generated.</li>
+                <li>Analyze effect of magnetic field variation.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Observation Table -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Observation Table
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <table class="obs-table">
+
+                <tr>
+                    <th>Magnetic Field</th>
+                    <th>Current</th>
+                    <th>Thickness</th>
+                    <th>Hall Voltage</th>
+                </tr>
+
+                <tr>
+                    <td>0.5 T</td>
+                    <td>2 A</td>
+                    <td>0.01 m</td>
+                    <td>0.1000 V</td>
+                </tr>
+
+                <tr>
+                    <td>1.0 T</td>
+                    <td>3 A</td>
+                    <td>0.02 m</td>
+                    <td>0.1500 V</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Applications -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Real-Life Applications
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <ul>
+                <li>Magnetic field sensors</li>
+                <li>Current sensing devices</li>
+                <li>Position sensing systems</li>
+                <li>Automobile sensors</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Conclusion -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Conclusion
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <p>
+                The experiment successfully demonstrates Hall Effect and
+                shows the dependence of Hall Voltage on magnetic field,
+                current, and thickness of semiconductor.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+            <a href="index.html" class="back-btn">
+                ← Back to Homepage
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const bField =
+        document.getElementById('bField');
+
+        const current =
+        document.getElementById('current');
+
+        const thickness =
+        document.getElementById('thickness');
+
+        const hallVoltage =
+        document.getElementById('hallVoltage');
+
+        function calculateHallVoltage(){
+
+            const B =
+            parseFloat(bField.value);
+
+            const I =
+            parseFloat(current.value);
+
+            const t =
+            parseFloat(thickness.value);
+
+            const vh =
+            (B * I) / (1000 * t);
+
+            hallVoltage.textContent =
+            vh.toFixed(4);
+
+        }
+
+        bField.addEventListener(
+            'input',
+            calculateHallVoltage
+        );
+
+        current.addEventListener(
+            'input',
+            calculateHallVoltage
+        );
+
+        thickness.addEventListener(
+            'input',
+            calculateHallVoltage
+        );
+
+        calculateHallVoltage();
+
+    </script>
+
+<script>
+
+    const accordions =
+    document.querySelectorAll('.lab-accordion');
+
+    accordions.forEach((accordion)=>{
+
+        const header =
+        accordion.querySelector('.lab-header');
+
+        const content =
+        accordion.querySelector('.lab-content');
+
+        const arrow =
+        accordion.querySelector('.arrow');
+
+        header.addEventListener('click',()=>{
+
+            content.classList.toggle('active');
+
+            arrow.classList.toggle('rotate');
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

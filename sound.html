@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Absorption Simulation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .sound-page{
+            min-height:100vh;
+            padding:120px 8%;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:50px;
+        }
+
+        .sound-box{
+            width:100%;
+            max-width:1200px;
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:30px;
+            padding:40px;
+            backdrop-filter:blur(12px);
+        }
+
+        .sound-box h2{
+            font-size:2.5rem;
+            color:#00ffff;
+            margin-bottom:20px;
+        }
+
+        .sound-box p{
+            color:#d0d0d0;
+            line-height:1.8;
+        }
+
+        .formula{
+            margin-top:30px;
+            color:#00ffff;
+            font-size:1.2rem;
+        }
+
+        /* Simulation Area */
+
+        .simulation-area{
+            width:100%;
+            height:420px;
+            background:#08111f;
+            border-radius:25px;
+            margin-top:35px;
+            position:relative;
+            overflow:hidden;
+            border:1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Material Block */
+
+        .material{
+            position:absolute;
+            width:160px;
+            height:100%;
+            background:linear-gradient(to bottom,#374151,#111827);
+            left:50%;
+            transform:translateX(-50%);
+            box-shadow:0 0 25px rgba(255,255,255,0.15);
+        }
+
+        /* Sound Waves */
+
+        .wave{
+            position:absolute;
+            width:100px;
+            height:100px;
+            border:4px solid #00ffff;
+            border-radius:50%;
+            opacity:0;
+            animation:soundWave 4s linear infinite;
+        }
+
+        .wave1{
+            left:10%;
+            top:35%;
+            animation-delay:0s;
+        }
+
+        .wave2{
+            left:10%;
+            top:35%;
+            animation-delay:1s;
+        }
+
+        .wave3{
+            left:10%;
+            top:35%;
+            animation-delay:2s;
+        }
+
+        .wave4{
+            left:10%;
+            top:35%;
+            animation-delay:3s;
+        }
+
+        @keyframes soundWave{
+
+            0%{
+                transform:scale(0.2);
+                opacity:1;
+            }
+
+            100%{
+                transform:translateX(500px) scale(2);
+                opacity:0;
+            }
+
+        }
+
+        /* Absorbed Waves */
+
+        .absorbed-wave{
+            position:absolute;
+            width:70px;
+            height:70px;
+            border:3px solid #ff004c;
+            border-radius:50%;
+            opacity:0;
+            animation:absorbedWave 4s linear infinite;
+        }
+
+        .a1{
+            right:15%;
+            top:40%;
+            animation-delay:0s;
+        }
+
+        .a2{
+            right:15%;
+            top:40%;
+            animation-delay:1s;
+        }
+
+        .a3{
+            right:15%;
+            top:40%;
+            animation-delay:2s;
+        }
+
+        .a4{
+            right:15%;
+            top:40%;
+            animation-delay:3s;
+        }
+
+        @keyframes absorbedWave{
+
+            0%{
+                transform:scale(0.2);
+                opacity:0.7;
+            }
+
+            100%{
+                transform:translateX(120px) scale(1.2);
+                opacity:0;
+            }
+
+        }
+
+        /* Controls */
+
+        .controls{
+            margin-top:40px;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:30px;
+        }
+
+        .input-box{
+            display:flex;
+            flex-direction:column;
+        }
+
+        .input-box label{
+            margin-bottom:10px;
+            color:#00ffff;
+        }
+
+        .input-box input{
+            padding:14px;
+            border:none;
+            border-radius:15px;
+            background:#111827;
+            color:white;
+            font-size:1rem;
+            outline:none;
+        }
+
+        /* Results */
+
+        .results{
+            margin-top:40px;
+            display:flex;
+            flex-direction:column;
+            gap:20px;
+        }
+
+        .result-card{
+            background:rgba(0,255,255,0.08);
+            padding:22px;
+            border-radius:20px;
+            border:1px solid rgba(0,255,255,0.2);
+            font-size:1.05rem;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:30px;
+            padding:12px 24px;
+            background:#00ffff;
+            color:black;
+            border-radius:30px;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        @media(max-width:768px){
+
+            .controls{
+                grid-template-columns:1fr;
+            }
+
+            .sound-box h2{
+                font-size:2rem;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <div class="sound-page">
+
+        <div class="sound-box">
+
+            <h2>Sound Absorption Coefficient Simulation</h2>
+
+            <p>
+                This simulation demonstrates attenuation of sound waves
+                through absorbing materials. The intensity of sound decreases
+                depending on the absorption coefficient of the material.
+            </p>
+
+            <div class="formula">
+                I = I₀e⁻ᵅˣ
+            </div>
+
+            <!-- Simulation -->
+
+            <div class="simulation-area">
+
+                <div class="material"></div>
+
+                <!-- Incoming Waves -->
+
+                <div class="wave wave1"></div>
+                <div class="wave wave2"></div>
+                <div class="wave wave3"></div>
+                <div class="wave wave4"></div>
+
+                <!-- Output Waves -->
+
+                <div class="absorbed-wave a1"></div>
+                <div class="absorbed-wave a2"></div>
+                <div class="absorbed-wave a3"></div>
+                <div class="absorbed-wave a4"></div>
+
+            </div>
+
+            <!-- Inputs -->
+
+            <div class="controls">
+
+                <div class="input-box">
+                    <label>Initial Intensity (I₀)</label>
+
+                    <input type="number"
+                    id="initialIntensity"
+                    value="100"
+                    step="1">
+                </div>
+
+                <div class="input-box">
+                    <label>Absorption Coefficient (α)</label>
+
+                    <input type="number"
+                    id="absorption"
+                    value="0.5"
+                    step="0.1">
+                </div>
+
+            </div>
+
+            <!-- Results -->
+
+            <div class="results">
+
+                <div class="result-card">
+                    Final Intensity:
+                    <span id="finalIntensity">0</span>
+                </div>
+
+                <div class="result-card">
+                    Percentage Absorbed:
+                    <span id="absorbedPercent">0</span>%
+                </div>
+
+            </div>
+
+            <!-- Premium Virtual Lab Manual -->
+
+<div class="lab-container">
+
+    <!-- Aim -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Aim
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content active">
+
+            <p>
+                To study the absorption of sound waves in materials
+                and determine the Sound Absorption Coefficient.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Apparatus -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Apparatus
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <ul>
+                <li>Sound Generator</li>
+                <li>Absorbing Material</li>
+                <li>Microphone Sensor</li>
+                <li>Amplifier Circuit</li>
+                <li>Measurement Chamber</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Theory -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Theory
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <p>
+                Sound intensity decreases exponentially while passing through
+                absorbing materials. The amount of attenuation depends upon
+                the absorption coefficient of the material.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Formula -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Formula
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content active">
+
+            <p>
+                I = I₀e⁻ᵅˣ
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Procedure -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Procedure
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <ul>
+                <li>Generate sound waves using source.</li>
+                <li>Allow sound to pass through material.</li>
+                <li>Measure initial and final intensity.</li>
+                <li>Calculate absorption coefficient.</li>
+                <li>Analyze attenuation behavior.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Observation Table -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Observation Table
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <table class="obs-table">
+
+                <tr>
+                    <th>Initial Intensity</th>
+                    <th>Coefficient</th>
+                    <th>Final Intensity</th>
+                    <th>Absorption %</th>
+                </tr>
+
+                <tr>
+                    <td>100</td>
+                    <td>0.5</td>
+                    <td>60.65</td>
+                    <td>39.35%</td>
+                </tr>
+
+                <tr>
+                    <td>100</td>
+                    <td>1.5</td>
+                    <td>22.31</td>
+                    <td>77.69%</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Applications -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Real-Life Applications
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <ul>
+                <li>Auditorium acoustic design</li>
+                <li>Noise reduction systems</li>
+                <li>Soundproof recording studios</li>
+                <li>Industrial noise control</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Conclusion -->
+
+    <div class="lab-accordion">
+
+        <div class="lab-header">
+
+            Conclusion
+
+            <span class="arrow">▼</span>
+
+        </div>
+
+        <div class="lab-content">
+
+            <p>
+                The experiment successfully demonstrates attenuation
+                of sound waves and shows the dependence of sound intensity
+                on absorption coefficient of material.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+            <a href="index.html" class="back-btn">
+                ← Back to Homepage
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const initialIntensity =
+        document.getElementById('initialIntensity');
+
+        const absorption =
+        document.getElementById('absorption');
+
+        const finalIntensity =
+        document.getElementById('finalIntensity');
+
+        const absorbedPercent =
+        document.getElementById('absorbedPercent');
+
+        function calculateAbsorption(){
+
+            const I0 =
+            parseFloat(initialIntensity.value);
+
+            const alpha =
+            parseFloat(absorption.value);
+
+            const x = 1;
+
+            const I =
+            I0 * Math.exp(-alpha * x);
+
+            const absorbed =
+            ((I0 - I) / I0) * 100;
+
+            finalIntensity.textContent =
+            I.toFixed(2);
+
+            absorbedPercent.textContent =
+            absorbed.toFixed(2);
+
+        }
+
+        initialIntensity.addEventListener(
+            'input',
+            calculateAbsorption
+        );
+
+        absorption.addEventListener(
+            'input',
+            calculateAbsorption
+        );
+
+        calculateAbsorption();
+
+    </script>
+
+<script>
+
+    const accordions =
+    document.querySelectorAll('.lab-accordion');
+
+    accordions.forEach((accordion)=>{
+
+        const header =
+        accordion.querySelector('.lab-header');
+
+        const content =
+        accordion.querySelector('.lab-content');
+
+        const arrow =
+        accordion.querySelector('.arrow');
+
+        header.addEventListener('click',()=>{
+
+            content.classList.toggle('active');
+
+            arrow.classList.toggle('rotate');
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>
