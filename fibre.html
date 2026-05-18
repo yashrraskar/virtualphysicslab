@@ -1,562 +1,1280 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Optical Fibre Simulation</title>
 
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
 
-    <style>
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-        .fibre-page{
-            min-height:100vh;
-            padding:120px 8%;
-            display:flex;
-            flex-direction:column;
-            align-items:center;
-            gap:50px;
-        }
+<title>
+Premium Hall Effect Virtual Lab
+</title>
 
-        .experiment-box{
-            width:100%;
-            max-width:1200px;
-            background:rgba(255,255,255,0.05);
-            border:1px solid rgba(255,255,255,0.1);
-            border-radius:30px;
-            padding:40px;
-            backdrop-filter:blur(12px);
-        }
+<link rel="stylesheet" href="style.css">
 
-        .experiment-box h2{
-            color:#00ffff;
-            margin-bottom:20px;
-            font-size:2.5rem;
-        }
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
 
-        .experiment-box p{
-            line-height:1.8;
-            color:#d4d4d4;
-        }
+<style>
 
-        .simulation-area{
-            width:100%;
-            height:400px;
-            border-radius:20px;
-            background:#08111f;
-            position:relative;
-            overflow:hidden;
-            margin-top:30px;
-            border:1px solid rgba(255,255,255,0.1);
-        }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-        .fibre{
-            position:absolute;
-            width:80%;
-            height:120px;
-            background:linear-gradient(to right,#0ff,#0088ff);
-            top:50%;
-            left:10%;
-            transform:translateY(-50%);
-            border-radius:70px;
-            box-shadow:0 0 40px rgba(0,255,255,0.5);
-        }
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
 
-        .laser-svg{
+/* PAGE */
+
+.hall-page{
+    min-height:100vh;
+    padding:100px 5% 80px;
+    display:flex;
+    justify-content:center;
+}
+
+/* MAIN BOX */
+
+.experiment-box{
+    width:100%;
+    max-width:1450px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:35px;
+    padding:40px;
+    backdrop-filter:blur(14px);
+    box-shadow:0 0 50px rgba(0,255,255,0.08);
+}
+
+/* TITLE */
+
+.experiment-box h2{
+    text-align:center;
+    color:#00ffff;
+    font-size:2.7rem;
+    margin-bottom:18px;
+}
+
+.main-desc{
+    text-align:center;
+    color:#d8d8d8;
+    max-width:950px;
+    margin:auto;
+    line-height:1.9;
+}
+
+.formula{
+    margin-top:25px;
+    text-align:center;
+    color:#00ffff;
+    font-size:1.2rem;
+    font-weight:600;
+}
+
+/* TOP */
+
+.top-layout{
+    margin-top:45px;
+    display:grid;
+    grid-template-columns:1.3fr 0.7fr;
+    gap:25px;
+}
+
+/* SIMULATION */
+
+.simulation-panel{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:25px;
+}
+
+.simulation-area{
+    width:100%;
+    height:430px;
+    background:#08111f;
+    border-radius:25px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+/* GRID */
+
+.simulation-area::before{
+    content:"";
     position:absolute;
     width:100%;
     height:100%;
-    top:0;
-    left:0;
+    background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
 }
 
-.laser-path{
-    fill:none;
-    stroke:#ff004c;
-    stroke-width:6;
-    stroke-linecap:round;
+/* SEMICONDUCTOR */
 
-    filter:drop-shadow(0 0 12px #ff004c);
-
-    stroke-dasharray:1800;
-    stroke-dashoffset:1800;
-
-    animation:laserFlow 4s linear infinite;
-
-    stroke-linejoin:round;
+.semiconductor{
+    position:absolute;
+    width:78%;
+    height:170px;
+    left:11%;
+    top:50%;
+    transform:translateY(-50%);
+    border-radius:30px;
+    background:
+    linear-gradient(
+    to right,
+    #1d4ed8,
+    #06b6d4
+    );
+    opacity:0.3;
+    box-shadow:
+    0 0 45px rgba(0,255,255,0.45);
 }
 
-@keyframes laserFlow{
+/* ELECTRONS */
+
+.electron{
+    position:absolute;
+    width:14px;
+    height:14px;
+    background:#00ffff;
+    border-radius:50%;
+    box-shadow:0 0 15px #00ffff;
+    animation:electronFlow linear infinite;
+}
+
+.e1{
+    top:42%;
+    left:-5%;
+    animation-duration:3s;
+}
+
+.e2{
+    top:50%;
+    left:-15%;
+    animation-duration:4s;
+}
+
+.e3{
+    top:58%;
+    left:-10%;
+    animation-duration:5s;
+}
+
+.e4{
+    top:46%;
+    left:-25%;
+    animation-duration:3.5s;
+}
+
+.e5{
+    top:54%;
+    left:-30%;
+    animation-duration:4.5s;
+}
+
+@keyframes electronFlow{
+
+    from{
+        transform:translateX(0);
+    }
 
     to{
-        stroke-dashoffset:0;
+        transform:translateX(1300px);
     }
 
 }
 
-        .laser{
-            position:absolute;
-            width:220px;
-            height:4px;
-            background:#ff004c;
-            top:50%;
-            left:-100px;
-            transform:rotate(15deg);
-            transform-origin:left center;
-            box-shadow:0 0 25px #ff004c;
-            animation:laserMove 3s infinite linear;
-        }
+/* MAGNETIC FIELD */
 
-        .controls{
-            margin-top:40px;
-            display:grid;
-            grid-template-columns:1fr 1fr;
-            gap:30px;
-        }
+.field{
+    position:absolute;
+    color:#ff004c;
+    font-size:2rem;
+    font-weight:bold;
+    animation:pulse 1.5s infinite;
+}
 
-        .input-box{
-            display:flex;
-            flex-direction:column;
-        }
+.field-top{
+    top:20px;
+    left:50%;
+}
 
-        .input-box label{
-            margin-bottom:10px;
-            color:#00ffff;
-        }
+.field-bottom{
+    bottom:20px;
+    left:50%;
+}
 
-        .input-box input{
-            padding:14px;
-            border:none;
-            border-radius:15px;
-            background:#111827;
-            color:white;
-            font-size:1rem;
-            outline:none;
-        }
+@keyframes pulse{
 
-        .results{
-            margin-top:40px;
-            display:flex;
-            flex-direction:column;
-            gap:20px;
-        }
+    0%{
+        opacity:0.5;
+    }
 
-        .result-card{
-            background:rgba(0,255,255,0.08);
-            padding:20px;
-            border-radius:20px;
-            border:1px solid rgba(0,255,255,0.2);
-        }
+    50%{
+        opacity:1;
+    }
 
-        .formula{
-            margin-top:30px;
-            font-size:1.2rem;
-            color:#00ffff;
-        }
+    100%{
+        opacity:0.5;
+    }
 
-        .back-btn{
-            margin-top:20px;
-            display:inline-block;
-            padding:12px 24px;
-            background:#00ffff;
-            color:black;
-            border-radius:30px;
-            text-decoration:none;
-            font-weight:600;
-        }
+}
 
-        @media(max-width:768px){
+/* VOLTAGE */
 
-            .controls{
-                grid-template-columns:1fr;
-            }
+.voltage-top{
+    position:absolute;
+    top:100px;
+    right:80px;
+    color:#00ff99;
+    font-size:1.6rem;
+    font-weight:700;
+}
 
-            .experiment-box h2{
-                font-size:2rem;
-            }
+.voltage-bottom{
+    position:absolute;
+    bottom:100px;
+    right:80px;
+    color:#ff004c;
+    font-size:1.6rem;
+    font-weight:700;
+}
 
-        }
+/* LIVE DATA */
 
-    </style>
+.live-data{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:20px;
+}
+
+.data-card{
+    background:rgba(0,255,255,0.05);
+    border:1px solid rgba(0,255,255,0.15);
+    border-radius:22px;
+    padding:24px;
+    text-align:center;
+}
+
+.data-card h4{
+    color:#00ffff;
+    margin-bottom:10px;
+    font-size:1rem;
+}
+
+.data-card p{
+    font-size:1.4rem;
+    color:white;
+    font-weight:600;
+}
+
+/* CONTROL PANEL */
+
+.control-panel{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:28px;
+}
+
+.control-panel h3{
+    text-align:center;
+    color:#00ffff;
+    margin-bottom:25px;
+}
+
+.slider-group{
+    margin-bottom:24px;
+}
+
+.slider-group label{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    color:#e2e2e2;
+    font-size:0.95rem;
+}
+
+.slider-group input[type="range"]{
+    width:100%;
+    cursor:pointer;
+}
+
+.manual-input{
+    margin-top:10px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:14px;
+    background:#111827;
+    color:white;
+    outline:none;
+    font-size:1rem;
+}
+
+/* STATUS */
+
+.status-box{
+    margin-top:28px;
+    background:rgba(0,255,255,0.08);
+    border:1px solid rgba(0,255,255,0.2);
+    border-radius:22px;
+    padding:22px;
+    text-align:center;
+}
+
+.status-box h4{
+    color:#00ffff;
+    margin-bottom:10px;
+}
+
+.status-box p{
+    color:white;
+    line-height:1.7;
+}
+
+/* TABS */
+
+.tabs-section{
+    margin-top:45px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:30px;
+}
+
+.tab-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.tab-btn{
+    padding:12px 22px;
+    border:none;
+    border-radius:30px;
+    background:#101826;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.tab-btn.active{
+    background:#00ffff;
+    color:black;
+    font-weight:600;
+}
+
+.tab-content{
+    display:none;
+    color:#d8d8d8;
+    line-height:1.9;
+}
+
+.tab-content.active{
+    display:block;
+}
+
+.tab-content ul{
+    padding-left:20px;
+}
+
+.tab-content table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+.tab-content th,
+.tab-content td{
+    border:1px solid rgba(255,255,255,0.1);
+    padding:12px;
+    text-align:center;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+    margin-top:40px;
+    display:inline-block;
+    padding:14px 28px;
+    background:#00ffff;
+    color:black;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    transform:translateY(-4px);
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+    .top-layout{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .experiment-box{
+        padding:22px;
+    }
+
+    .experiment-box h2{
+        font-size:2rem;
+    }
+
+    .simulation-area{
+        height:300px;
+    }
+
+    .live-data{
+        grid-template-columns:1fr;
+    }
+
+    .tab-buttons{
+        justify-content:center;
+    }
+
+}
+
+</style>
 
 </head>
 
 <body>
 
-    <div class="background-glow"></div>
+<div class="hall-page">
 
-    <div class="fibre-page">
+<div class="experiment-box">
 
-        <div class="experiment-box">
+<h2>
+Hall Effect Virtual Lab
+</h2>
 
-            <h2>Optical Fibre Numerical Aperture Simulation</h2>
+<p class="main-desc">
 
-            <p>
-                This experiment demonstrates total internal reflection in optical fibres.
-                The simulation visualizes laser propagation and calculates Numerical Aperture
-                and Acceptance Angle using refractive index values.
-            </p>
+Interactive Engineering Physics Virtual Laboratory
+to study Hall Effect in semiconductors,
+Hall Voltage generation,
+carrier type identification,
+and the effect of magnetic field
+on moving charge carriers.
 
-            <div class="formula">
-                NA = √(n₁² - n₂²)
-            </div>
+</p>
 
-            <div class="simulation-area">
+<div class="formula">
+Vₕ = (B × I) / (nqt)
+</div>
 
-                <div class="fibre"></div>
+<!-- TOP -->
 
-                <svg class="laser-svg" viewBox="0 0 1000 300">
+<div class="top-layout">
 
-    <polyline
-        points="
-120,150
-220,90
-340,210
-460,90
-580,210
-700,90
-820,210
-940,90
-"
-        class="laser-path"
-    />
+<!-- SIMULATION -->
 
-</svg>
+<div class="simulation-panel">
 
-            </div>
+<div class="simulation-area">
 
-            <div class="controls">
+<div class="semiconductor"></div>
 
-                <div class="input-box">
-                    <label>Core Refractive Index (n₁)</label>
+<div class="electron e1"></div>
+<div class="electron e2"></div>
+<div class="electron e3"></div>
+<div class="electron e4"></div>
+<div class="electron e5"></div>
 
-                    <input type="number" id="n1" value="1.5" step="0.01">
-                </div>
+<div class="field field-top">
+↑ B
+</div>
 
-                <div class="input-box">
-                    <label>Cladding Refractive Index (n₂)</label>
+<div class="field field-bottom">
+↑ B
+</div>
 
-                    <input type="number" id="n2" value="1.4" step="0.01">
-                </div>
+<div class="voltage-top">
++ Vₕ
+</div>
 
-            </div>
-
-            <div class="results">
-
-                <div class="result-card">
-                    Numerical Aperture:
-                    <span id="naResult">0</span>
-                </div>
-
-                <div class="result-card">
-                    Acceptance Angle:
-                    <span id="angleResult">0</span>°
-                </div>
-
-            </div>
-            
-<!-- Premium Virtual Lab Manual -->
-
-<div class="lab-container">
-
-    <!-- Aim -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Aim
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content active">
-
-            <p>
-                To determine the Numerical Aperture and Acceptance Angle
-                of an Optical Fibre using refractive index values.
-            </p>
-
-        </div>
-
-    </div>
-
-    <!-- Apparatus -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Apparatus
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content">
-
-            <ul>
-                <li>Optical Fibre Cable</li>
-                <li>Laser Source</li>
-                <li>Detector Screen</li>
-                <li>Power Supply</li>
-            </ul>
-
-        </div>
-
-    </div>
-
-    <!-- Theory -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Theory
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content">
-
-            <p>
-                Optical fibres work on the principle of Total Internal Reflection.
-                When light travels from denser to rarer medium at an angle greater
-                than critical angle, the light reflects internally and propagates
-                through the fibre core.
-            </p>
-
-        </div>
-
-    </div>
-
-    <!-- Formula -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Formula
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content active">
-
-            <p>
-                NA = √(n₁² − n₂²)
-            </p>
-
-            <p>
-                Acceptance Angle = sin⁻¹(NA)
-            </p>
-
-        </div>
-
-    </div>
-
-    <!-- Procedure -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Procedure
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content">
-
-            <ul>
-                <li>Enter refractive index of core and cladding.</li>
-                <li>Observe laser propagation through fibre.</li>
-                <li>Calculate Numerical Aperture.</li>
-                <li>Analyze Acceptance Angle.</li>
-                <li>Study effect of refractive index variation.</li>
-            </ul>
-
-        </div>
-
-    </div>
-
-    <!-- Observation Table -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Observation Table
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content">
-
-            <table class="obs-table">
-
-                <tr>
-                    <th>n₁</th>
-                    <th>n₂</th>
-                    <th>NA</th>
-                    <th>Acceptance Angle</th>
-                </tr>
-
-                <tr>
-                    <td>1.50</td>
-                    <td>1.40</td>
-                    <td>0.54</td>
-                    <td>32°</td>
-                </tr>
-
-                <tr>
-                    <td>1.48</td>
-                    <td>1.42</td>
-                    <td>0.42</td>
-                    <td>24°</td>
-                </tr>
-
-            </table>
-
-        </div>
-
-    </div>
-
-    <!-- Applications -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Real-Life Applications
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content">
-
-            <ul>
-                <li>Internet communication systems</li>
-                <li>Medical endoscopy</li>
-                <li>High-speed data transmission</li>
-                <li>Military communication</li>
-            </ul>
-
-        </div>
-
-    </div>
-
-    <!-- Conclusion -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Conclusion
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content">
-
-            <p>
-                The experiment successfully demonstrates Total Internal Reflection
-                and shows the relationship between refractive indices,
-                Numerical Aperture, and Acceptance Angle.
-            </p>
-
-        </div>
-
-    </div>
+<div class="voltage-bottom">
+− Vₕ
+</div>
 
 </div>
 
-            <a href="index.html" class="back-btn">
-                ← Back to Homepage
-            </a>
+<!-- LIVE DATA -->
 
-        </div>
+<div class="live-data">
 
-    </div>
+<div class="data-card">
 
-    <script>
+<h4>
+Hall Voltage
+</h4>
 
-        const n1Input = document.getElementById('n1');
-        const n2Input = document.getElementById('n2');
+<p id="hallVoltage">
+0.100
+</p>
 
-        const naResult = document.getElementById('naResult');
-        const angleResult = document.getElementById('angleResult');
+</div>
 
-        function calculateNA(){
+<div class="data-card">
 
-            const n1 = parseFloat(n1Input.value);
-            const n2 = parseFloat(n2Input.value);
+<h4>
+Hall Coefficient
+</h4>
 
-            if(n1 > n2){
+<p id="hallCoeff">
+1.55×10⁵
+</p>
 
-                const na = Math.sqrt((n1*n1) - (n2*n2));
+</div>
 
-                const angle =
-                Math.asin(na) * (180 / Math.PI);
+<div class="data-card">
 
-                naResult.textContent = na.toFixed(3);
+<h4>
+Carrier Type
+</h4>
 
-                angleResult.textContent =
-                angle.toFixed(2);
+<p id="carrierType">
+P-Type
+</p>
 
-            }
+</div>
 
-            else{
+</div>
 
-                naResult.textContent =
-                "Invalid Values";
+</div>
 
-                angleResult.textContent =
-                "--";
+<!-- CONTROLS -->
 
-            }
+<div class="control-panel">
 
-        }
+<h3>
+Experimental Controls
+</h3>
 
-        n1Input.addEventListener('input', calculateNA);
+<!-- MAG FIELD -->
 
-        n2Input.addEventListener('input', calculateNA);
+<div class="slider-group">
 
-        calculateNA();
+<label>
+Magnetic Field (B)
+<span id="bValue">0.5 T</span>
+</label>
 
-    </script>
+<input
+type="range"
+id="bSlider"
+min="0.1"
+max="2"
+step="0.1"
+value="0.5">
+
+<input
+type="number"
+id="bInput"
+class="manual-input"
+step="0.1"
+value="0.5">
+
+</div>
+
+<!-- CURRENT -->
+
+<div class="slider-group">
+
+<label>
+Current (I)
+<span id="currentValue">2 mA</span>
+</label>
+
+<input
+type="range"
+id="currentSlider"
+min="1"
+max="10"
+step="1"
+value="2">
+
+<input
+type="number"
+id="currentInput"
+class="manual-input"
+value="2">
+
+</div>
+
+<!-- THICKNESS -->
+
+<div class="slider-group">
+
+<label>
+Thickness (t)
+<span id="thicknessValue">0.5 mm</span>
+</label>
+
+<input
+type="range"
+id="thicknessSlider"
+min="0.1"
+max="1"
+step="0.1"
+value="0.5">
+
+<input
+type="number"
+id="thicknessInput"
+class="manual-input"
+step="0.1"
+value="0.5">
+
+</div>
+
+<!-- SAMPLE -->
+
+<div class="slider-group">
+
+<label>
+Semiconductor Type
+<span id="sampleValue">P-Type</span>
+</label>
+
+<select
+id="sampleSelect"
+class="manual-input">
+
+<option value="P-Type">
+P-Type
+</option>
+
+<option value="N-Type">
+N-Type
+</option>
+
+</select>
+
+</div>
+
+<!-- STATUS -->
+
+<div class="status-box">
+
+<h4>
+Simulation Status
+</h4>
+
+<p id="hallStatus">
+
+✓ Hall Voltage Successfully Generated
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TABS -->
+
+<div class="tabs-section">
+
+<div class="tab-buttons">
+
+<button class="tab-btn active"
+data-tab="aim">
+Aim
+</button>
+
+<button class="tab-btn"
+data-tab="apparatus">
+Apparatus
+</button>
+
+<button class="tab-btn"
+data-tab="theory">
+Theory
+</button>
+
+<button class="tab-btn"
+data-tab="procedure">
+Procedure
+</button>
+
+<button class="tab-btn"
+data-tab="formulaTab">
+Formula
+</button>
+
+<button class="tab-btn"
+data-tab="observation">
+Observation
+</button>
+
+<button class="tab-btn"
+data-tab="graph">
+Graph
+</button>
+
+<button class="tab-btn"
+data-tab="applications">
+Applications
+</button>
+
+<button class="tab-btn"
+data-tab="viva">
+Viva Questions
+</button>
+
+<button class="tab-btn"
+data-tab="conclusion">
+Conclusion
+</button>
+
+</div>
+
+<!-- AIM -->
+
+<div class="tab-content active"
+id="aim">
+
+<p>
+
+To demonstrate Hall Effect in semiconductors
+and determine Hall Voltage,
+Hall coefficient,
+charge carrier concentration,
+and type of semiconductor.
+
+</p>
+
+</div>
+
+<!-- APPARATUS -->
+
+<div class="tab-content"
+id="apparatus">
+
+<ul>
+
+<li>Hall Effect Setup</li>
+
+<li>Semiconductor Sample</li>
+
+<li>Electromagnet</li>
+
+<li>Gauss Meter</li>
+
+<li>Constant Current Power Supply</li>
+
+<li>Hall Probe</li>
+
+<li>Digital Voltmeter</li>
+
+</ul>
+
+</div>
+
+<!-- THEORY -->
+
+<div class="tab-content"
+id="theory">
+
+<p>
+
+When a semiconductor carrying current
+is placed inside a magnetic field,
+moving charge carriers experience
+Lorentz force.
+Due to this,
+electrons and holes accumulate
+on opposite faces of the sample,
+creating Hall Voltage across the material.
+
+</p>
+
+<br>
+
+<p>
+
+Hall Effect helps determine
+whether a semiconductor is
+P-Type or N-Type,
+along with charge carrier density
+and mobility.
+
+</p>
+
+</div>
+
+<!-- PROCEDURE -->
+
+<div class="tab-content"
+id="procedure">
+
+<ul>
+
+<li>
+Connect Hall Probe to Hall setup.
+</li>
+
+<li>
+Apply current through semiconductor.
+</li>
+
+<li>
+Switch ON electromagnet.
+</li>
+
+<li>
+Measure magnetic field using Gauss meter.
+</li>
+
+<li>
+Place Hall probe perpendicular to magnetic field.
+</li>
+
+<li>
+Observe Hall Voltage polarity.
+</li>
+
+<li>
+Determine semiconductor type.
+</li>
+
+</ul>
+
+</div>
+
+<!-- FORMULA -->
+
+<div class="tab-content"
+id="formulaTab">
+
+<p>
+
+Hall Voltage:
+Vₕ = (BI)/(nqt)
+
+</p>
+
+<br>
+
+<p>
+
+Hall Coefficient:
+Rₕ = 1/(nq)
+
+</p>
+
+<br>
+
+<p>
+
+Mobility:
+μ = σRₕ
+
+</p>
+
+</div>
+
+<!-- OBSERVATION -->
+
+<div class="tab-content"
+id="observation">
+
+<table>
+
+<tr>
+
+<th>B (Tesla)</th>
+<th>Current (mA)</th>
+<th>Thickness (mm)</th>
+<th>Hall Voltage</th>
+
+</tr>
+
+<tr>
+
+<td id="obsB">0.5</td>
+<td id="obsI">2</td>
+<td id="obsT">0.5</td>
+<td id="obsVH">0.100</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- GRAPH -->
+
+<div class="tab-content"
+id="graph">
+
+<p>
+
+Hall Voltage increases linearly
+with increase in current
+for constant magnetic field.
+
+</p>
+
+<br>
+
+<table>
+
+<tr>
+<th>Current (mA)</th>
+<th>Hall Voltage (mV)</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>11.2</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>22.6</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>34.3</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>45.2</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>57.3</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- APPLICATIONS -->
+
+<div class="tab-content"
+id="applications">
+
+<ul>
+
+<li>Magnetic Field Sensors</li>
+
+<li>Current Sensors</li>
+
+<li>Position Detection Systems</li>
+
+<li>Automotive Sensors</li>
+
+<li>Electronic Devices</li>
+
+<li>Industrial Automation</li>
+
+</ul>
+
+</div>
+
+<!-- VIVA -->
+
+<div class="tab-content"
+id="viva">
+
+<ul>
+
+<li>What is Hall Effect?</li>
+
+<li>What is Hall Coefficient?</li>
+
+<li>What is Lorentz Force?</li>
+
+<li>Why does Hall Voltage develop?</li>
+
+<li>What are majority carriers in P-Type semiconductor?</li>
+
+<li>How is semiconductor type identified?</li>
+
+<li>What is the use of Gauss meter?</li>
+
+<li>What happens if Hall coefficient is negative?</li>
+
+</ul>
+
+</div>
+
+<!-- CONCLUSION -->
+
+<div class="tab-content"
+id="conclusion">
+
+<p>
+
+Thus,
+Hall Effect in semiconductors
+was successfully studied,
+and Hall Voltage,
+Hall coefficient,
+and semiconductor type
+were determined.
+
+</p>
+
+</div>
+
+</div>
+
+<a href="index.html"
+class="back-btn">
+← Back to Homepage
+</a>
+
+</div>
+
+</div>
+
 <script>
 
-    const accordions =
-    document.querySelectorAll('.lab-accordion');
+/* ELEMENTS */
 
-    accordions.forEach((accordion)=>{
+const bSlider =
+document.getElementById('bSlider');
 
-        const header =
-        accordion.querySelector('.lab-header');
+const currentSlider =
+document.getElementById('currentSlider');
 
-        const content =
-        accordion.querySelector('.lab-content');
+const thicknessSlider =
+document.getElementById('thicknessSlider');
 
-        const arrow =
-        accordion.querySelector('.arrow');
+const sampleSelect =
+document.getElementById('sampleSelect');
 
-        header.addEventListener('click',()=>{
+const bInput =
+document.getElementById('bInput');
 
-            content.classList.toggle('active');
+const currentInput =
+document.getElementById('currentInput');
 
-            arrow.classList.toggle('rotate');
+const thicknessInput =
+document.getElementById('thicknessInput');
 
-        });
+const bValue =
+document.getElementById('bValue');
 
-    });
+const currentValue =
+document.getElementById('currentValue');
+
+const thicknessValue =
+document.getElementById('thicknessValue');
+
+const sampleValue =
+document.getElementById('sampleValue');
+
+const hallVoltage =
+document.getElementById('hallVoltage');
+
+const hallCoeff =
+document.getElementById('hallCoeff');
+
+const carrierType =
+document.getElementById('carrierType');
+
+const hallStatus =
+document.getElementById('hallStatus');
+
+/* OBS */
+
+const obsB =
+document.getElementById('obsB');
+
+const obsI =
+document.getElementById('obsI');
+
+const obsT =
+document.getElementById('obsT');
+
+const obsVH =
+document.getElementById('obsVH');
+
+/* UPDATE */
+
+function updateSimulation(){
+
+const B =
+parseFloat(bSlider.value);
+
+const I =
+parseFloat(currentSlider.value);
+
+const t =
+parseFloat(thicknessSlider.value);
+
+const sample =
+sampleSelect.value;
+
+/* DISPLAY */
+
+bValue.textContent =
+B + " T";
+
+currentValue.textContent =
+I + " mA";
+
+thicknessValue.textContent =
+t + " mm";
+
+sampleValue.textContent =
+sample;
+
+/* CALCULATION */
+
+const vh =
+(B * I) / (10 * t);
+
+hallVoltage.textContent =
+vh.toFixed(3);
+
+hallCoeff.textContent =
+(sample === "P-Type")
+?
+"1.55×10⁵"
+:
+"-1.55×10⁵";
+
+carrierType.textContent =
+sample;
+
+/* STATUS */
+
+hallStatus.innerHTML =
+"✓ " + sample +
+" Semiconductor Detected";
+
+/* OBS TABLE */
+
+obsB.textContent = B;
+obsI.textContent = I;
+obsT.textContent = t;
+obsVH.textContent = vh.toFixed(3);
+
+}
+
+/* SLIDERS */
+
+bSlider.addEventListener(
+'input',
+()=>{
+bInput.value = bSlider.value;
+updateSimulation();
+});
+
+currentSlider.addEventListener(
+'input',
+()=>{
+currentInput.value =
+currentSlider.value;
+updateSimulation();
+});
+
+thicknessSlider.addEventListener(
+'input',
+()=>{
+thicknessInput.value =
+thicknessSlider.value;
+updateSimulation();
+});
+
+/* INPUTS */
+
+bInput.addEventListener(
+'input',
+()=>{
+bSlider.value = bInput.value;
+updateSimulation();
+});
+
+currentInput.addEventListener(
+'input',
+()=>{
+currentSlider.value =
+currentInput.value;
+updateSimulation();
+});
+
+thicknessInput.addEventListener(
+'input',
+()=>{
+thicknessSlider.value =
+thicknessInput.value;
+updateSimulation();
+});
+
+sampleSelect.addEventListener(
+'change',
+updateSimulation
+);
+
+/* TABS */
+
+const tabButtons =
+document.querySelectorAll('.tab-btn');
+
+const tabContents =
+document.querySelectorAll('.tab-content');
+
+tabButtons.forEach(button=>{
+
+button.addEventListener(
+'click',
+()=>{
+
+tabButtons.forEach(btn=>
+btn.classList.remove('active')
+);
+
+tabContents.forEach(content=>
+content.classList.remove('active')
+);
+
+button.classList.add('active');
+
+document
+.getElementById(
+button.dataset.tab
+)
+.classList.add('active');
+
+});
+});
+
+updateSimulation();
 
 </script>
 

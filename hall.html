@@ -1,634 +1,1280 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hall Effect Simulation</title>
 
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
 
-    <style>
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-        .hall-page{
-            min-height:100vh;
-            padding:120px 8%;
-            display:flex;
-            flex-direction:column;
-            align-items:center;
-            gap:50px;
-        }
+<title>
+Premium Hall Effect Virtual Lab
+</title>
 
-        .hall-box{
-            width:100%;
-            max-width:1200px;
-            background:rgba(255,255,255,0.05);
-            border:1px solid rgba(255,255,255,0.1);
-            border-radius:30px;
-            padding:40px;
-            backdrop-filter:blur(12px);
-        }
+<link rel="stylesheet" href="style.css">
 
-        .hall-box h2{
-            color:#00ffff;
-            font-size:2.5rem;
-            margin-bottom:20px;
-        }
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
 
-        .hall-box p{
-            line-height:1.8;
-            color:#d0d0d0;
-        }
+<style>
 
-        .formula{
-            margin-top:30px;
-            color:#00ffff;
-            font-size:1.2rem;
-        }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-        /* Simulation */
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
 
-        .simulation-area{
-            width:100%;
-            height:420px;
-            background:#08111f;
-            border-radius:25px;
-            position:relative;
-            overflow:hidden;
-            margin-top:35px;
-            border:1px solid rgba(255,255,255,0.1);
-        }
+/* PAGE */
 
-        .semiconductor{
-            position:absolute;
-            width:75%;
-            height:180px;
-            background:linear-gradient(to right,#1d4ed8,#06b6d4);
-            top:50%;
-            left:50%;
-            transform:translate(-50%,-50%);
-            border-radius:25px;
-            box-shadow:0 0 35px rgba(0,255,255,0.35);
-        }
+.hall-page{
+    min-height:100vh;
+    padding:100px 5% 80px;
+    display:flex;
+    justify-content:center;
+}
 
-        /* Electrons */
+/* MAIN BOX */
 
-        .electron{
-            position:absolute;
-            width:12px;
-            height:12px;
-            background:#00ffff;
-            border-radius:50%;
-            box-shadow:0 0 15px #00ffff;
-            animation:moveElectron linear infinite;
-        }
+.experiment-box{
+    width:100%;
+    max-width:1450px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:35px;
+    padding:40px;
+    backdrop-filter:blur(14px);
+    box-shadow:0 0 50px rgba(0,255,255,0.08);
+}
 
-.electron1{
-    top:35%;
+/* TITLE */
+
+.experiment-box h2{
+    text-align:center;
+    color:#00ffff;
+    font-size:2.7rem;
+    margin-bottom:18px;
+}
+
+.main-desc{
+    text-align:center;
+    color:#d8d8d8;
+    max-width:950px;
+    margin:auto;
+    line-height:1.9;
+}
+
+.formula{
+    margin-top:25px;
+    text-align:center;
+    color:#00ffff;
+    font-size:1.2rem;
+    font-weight:600;
+}
+
+/* TOP */
+
+.top-layout{
+    margin-top:45px;
+    display:grid;
+    grid-template-columns:1.3fr 0.7fr;
+    gap:25px;
+}
+
+/* SIMULATION */
+
+.simulation-panel{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:25px;
+}
+
+.simulation-area{
+    width:100%;
+    height:430px;
+    background:#08111f;
+    border-radius:25px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+/* GRID */
+
+.simulation-area::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
+}
+
+/* SEMICONDUCTOR */
+
+.semiconductor{
+    position:absolute;
+    width:78%;
+    height:170px;
+    left:11%;
+    top:50%;
+    transform:translateY(-50%);
+    border-radius:30px;
+    background:
+    linear-gradient(
+    to right,
+    #1d4ed8,
+    #06b6d4
+    );
+    opacity:0.3;
+    box-shadow:
+    0 0 45px rgba(0,255,255,0.45);
+}
+
+/* ELECTRONS */
+
+.electron{
+    position:absolute;
+    width:14px;
+    height:14px;
+    background:#00ffff;
+    border-radius:50%;
+    box-shadow:0 0 15px #00ffff;
+    animation:electronFlow linear infinite;
+}
+
+.e1{
+    top:42%;
     left:-5%;
+    animation-duration:3s;
+}
+
+.e2{
+    top:50%;
+    left:-15%;
     animation-duration:4s;
 }
 
-.electron2{
-    top:50%;
-    left:-15%;
+.e3{
+    top:58%;
+    left:-10%;
     animation-duration:5s;
 }
 
-.electron3{
-    top:65%;
-    left:-10%;
-    animation-duration:6s;
+.e4{
+    top:46%;
+    left:-25%;
+    animation-duration:3.5s;
 }
 
-.electron4{
-    top:42%;
-    left:-25%;
+.e5{
+    top:54%;
+    left:-30%;
     animation-duration:4.5s;
 }
 
-.electron5{
-    top:58%;
-    left:-30%;
-    animation-duration:5.5s;
+@keyframes electronFlow{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(1300px);
+    }
+
 }
 
-        @keyframes moveElectron{
+/* MAGNETIC FIELD */
 
-            from{
-                transform:translateX(0);
-            }
+.field{
+    position:absolute;
+    color:#ff004c;
+    font-size:2rem;
+    font-weight:bold;
+    animation:pulse 1.5s infinite;
+}
 
-            to{
-                transform:translateX(1200px);
-            }
+.field-top{
+    top:20px;
+    left:50%;
+}
 
-        }
+.field-bottom{
+    bottom:20px;
+    left:50%;
+}
 
-        /* Magnetic Field */
+@keyframes pulse{
 
-        .field{
-            position:absolute;
-            color:#ff004c;
-            font-size:2rem;
-            font-weight:bold;
-            animation:pulse 1.5s infinite;
-        }
+    0%{
+        opacity:0.5;
+    }
 
-        .field1{
-            top:20px;
-            left:50%;
-        }
+    50%{
+        opacity:1;
+    }
 
-        .field2{
-            bottom:20px;
-            left:50%;
-        }
+    100%{
+        opacity:0.5;
+    }
 
-        @keyframes pulse{
+}
 
-            0%{
-                opacity:0.5;
-            }
+/* VOLTAGE */
 
-            50%{
-                opacity:1;
-            }
+.voltage-top{
+    position:absolute;
+    top:100px;
+    right:80px;
+    color:#00ff99;
+    font-size:1.6rem;
+    font-weight:700;
+}
 
-            100%{
-                opacity:0.5;
-            }
+.voltage-bottom{
+    position:absolute;
+    bottom:100px;
+    right:80px;
+    color:#ff004c;
+    font-size:1.6rem;
+    font-weight:700;
+}
 
-        }
+/* LIVE DATA */
 
-        /* Voltage Indicators */
+.live-data{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:20px;
+}
 
-        .voltage-top{
-            position:absolute;
-            top:110px;
-            right:100px;
-            color:#00ff99;
-            font-size:1.5rem;
-            font-weight:bold;
-        }
+.data-card{
+    background:rgba(0,255,255,0.05);
+    border:1px solid rgba(0,255,255,0.15);
+    border-radius:22px;
+    padding:24px;
+    text-align:center;
+}
 
-        .voltage-bottom{
-            position:absolute;
-            bottom:110px;
-            right:100px;
-            color:#ff004c;
-            font-size:1.5rem;
-            font-weight:bold;
-        }
+.data-card h4{
+    color:#00ffff;
+    margin-bottom:10px;
+    font-size:1rem;
+}
 
-        /* Controls */
+.data-card p{
+    font-size:1.4rem;
+    color:white;
+    font-weight:600;
+}
 
-        .controls{
-            margin-top:40px;
-            display:grid;
-            grid-template-columns:1fr 1fr 1fr;
-            gap:25px;
-        }
+/* CONTROL PANEL */
 
-        .input-box{
-            display:flex;
-            flex-direction:column;
-        }
+.control-panel{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:28px;
+}
 
-        .input-box label{
-            color:#00ffff;
-            margin-bottom:10px;
-        }
+.control-panel h3{
+    text-align:center;
+    color:#00ffff;
+    margin-bottom:25px;
+}
 
-        .input-box input{
-            padding:14px;
-            border:none;
-            border-radius:15px;
-            background:#111827;
-            color:white;
-            font-size:1rem;
-            outline:none;
-        }
+.slider-group{
+    margin-bottom:24px;
+}
 
-        /* Results */
+.slider-group label{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    color:#e2e2e2;
+    font-size:0.95rem;
+}
 
-        .results{
-            margin-top:40px;
-        }
+.slider-group input[type="range"]{
+    width:100%;
+    cursor:pointer;
+}
 
-        .result-card{
-            background:rgba(0,255,255,0.08);
-            padding:22px;
-            border-radius:20px;
-            border:1px solid rgba(0,255,255,0.2);
-            font-size:1.1rem;
-        }
+.manual-input{
+    margin-top:10px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:14px;
+    background:#111827;
+    color:white;
+    outline:none;
+    font-size:1rem;
+}
 
-        .back-btn{
-            display:inline-block;
-            margin-top:30px;
-            padding:12px 24px;
-            background:#00ffff;
-            color:black;
-            border-radius:30px;
-            text-decoration:none;
-            font-weight:600;
-        }
+/* STATUS */
 
-        @media(max-width:768px){
+.status-box{
+    margin-top:28px;
+    background:rgba(0,255,255,0.08);
+    border:1px solid rgba(0,255,255,0.2);
+    border-radius:22px;
+    padding:22px;
+    text-align:center;
+}
 
-            .controls{
-                grid-template-columns:1fr;
-            }
+.status-box h4{
+    color:#00ffff;
+    margin-bottom:10px;
+}
 
-            .hall-box h2{
-                font-size:2rem;
-            }
+.status-box p{
+    color:white;
+    line-height:1.7;
+}
 
-        }
+/* TABS */
 
-    </style>
+.tabs-section{
+    margin-top:45px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:30px;
+}
+
+.tab-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.tab-btn{
+    padding:12px 22px;
+    border:none;
+    border-radius:30px;
+    background:#101826;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.tab-btn.active{
+    background:#00ffff;
+    color:black;
+    font-weight:600;
+}
+
+.tab-content{
+    display:none;
+    color:#d8d8d8;
+    line-height:1.9;
+}
+
+.tab-content.active{
+    display:block;
+}
+
+.tab-content ul{
+    padding-left:20px;
+}
+
+.tab-content table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+.tab-content th,
+.tab-content td{
+    border:1px solid rgba(255,255,255,0.1);
+    padding:12px;
+    text-align:center;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+    margin-top:40px;
+    display:inline-block;
+    padding:14px 28px;
+    background:#00ffff;
+    color:black;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    transform:translateY(-4px);
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+    .top-layout{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .experiment-box{
+        padding:22px;
+    }
+
+    .experiment-box h2{
+        font-size:2rem;
+    }
+
+    .simulation-area{
+        height:300px;
+    }
+
+    .live-data{
+        grid-template-columns:1fr;
+    }
+
+    .tab-buttons{
+        justify-content:center;
+    }
+
+}
+
+</style>
 
 </head>
 
 <body>
 
-    <div class="background-glow"></div>
+<div class="hall-page">
 
-    <div class="hall-page">
+<div class="experiment-box">
 
-        <div class="hall-box">
+<h2>
+Hall Effect Virtual Lab
+</h2>
 
-            <h2>Hall Effect Simulation</h2>
+<p class="main-desc">
 
-            <p>
-                This simulation demonstrates the Hall Effect in semiconductors.
-                Moving charge carriers experience force in the presence of magnetic
-                field, generating Hall voltage across the material.
-            </p>
+Interactive Engineering Physics Virtual Laboratory
+to study Hall Effect in semiconductors,
+Hall Voltage generation,
+carrier type identification,
+and the effect of magnetic field
+on moving charge carriers.
 
-            <div class="formula">
-                Vₕ = BI / net
-            </div>
+</p>
 
-            <!-- Simulation -->
+<div class="formula">
+Vₕ = (B × I) / (nqt)
+</div>
 
-            <div class="simulation-area">
+<!-- TOP -->
 
-                <div class="semiconductor"></div>
+<div class="top-layout">
 
-                <div class="electron electron1"></div>
-                <div class="electron electron2"></div>
-                <div class="electron electron3"></div>
-                <div class="electron electron4"></div>
-                <div class="electron electron5"></div>
+<!-- SIMULATION -->
 
-                <div class="field field1">↑ B</div>
-                <div class="field field2">↑ B</div>
+<div class="simulation-panel">
 
-                <div class="voltage-top">+ Vₕ</div>
-                <div class="voltage-bottom">- Vₕ</div>
+<div class="simulation-area">
 
-            </div>
+<div class="semiconductor"></div>
 
-            <!-- Inputs -->
+<div class="electron e1"></div>
+<div class="electron e2"></div>
+<div class="electron e3"></div>
+<div class="electron e4"></div>
+<div class="electron e5"></div>
 
-            <div class="controls">
+<div class="field field-top">
+↑ B
+</div>
 
-                <div class="input-box">
-                    <label>Magnetic Field (B)</label>
+<div class="field field-bottom">
+↑ B
+</div>
 
-                    <input type="number" id="bField" value="0.5" step="0.1">
-                </div>
+<div class="voltage-top">
++ Vₕ
+</div>
 
-                <div class="input-box">
-                    <label>Current (I)</label>
-
-                    <input type="number" id="current" value="2" step="0.1">
-                </div>
-
-                <div class="input-box">
-                    <label>Thickness (t)</label>
-
-                    <input type="number" id="thickness" value="0.01" step="0.01">
-                </div>
-
-            </div>
-
-            <!-- Results -->
-
-            <div class="results">
-
-                <div class="result-card">
-                    Hall Voltage:
-                    <span id="hallVoltage">0</span> V
-                </div>
-
-            </div>
-
-            <!-- Premium Virtual Lab Manual -->
-
-<div class="lab-container">
-
-    <!-- Aim -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Aim
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content active">
-
-            <p>
-                To study the Hall Effect in semiconductors and determine
-                the Hall Voltage generated due to magnetic field.
-            </p>
-
-        </div>
-
-    </div>
-
-    <!-- Apparatus -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Apparatus
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content">
-
-            <ul>
-                <li>Semiconductor Sample</li>
-                <li>Electromagnet</li>
-                <li>Current Source</li>
-                <li>Voltmeter</li>
-                <li>Hall Probe</li>
-            </ul>
-
-        </div>
-
-    </div>
-
-    <!-- Theory -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Theory
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content">
-
-            <p>
-                When a current carrying semiconductor is placed in a magnetic field,
-                charge carriers experience Lorentz force and accumulate on opposite
-                sides, generating Hall Voltage across the material.
-            </p>
-
-        </div>
-
-    </div>
-
-    <!-- Formula -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Formula
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content active">
-
-            <p>
-                Vₕ = BI / net
-            </p>
-
-        </div>
-
-    </div>
-
-    <!-- Procedure -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Procedure
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content">
-
-            <ul>
-                <li>Apply current through semiconductor.</li>
-                <li>Apply magnetic field perpendicular to current.</li>
-                <li>Observe movement of charge carriers.</li>
-                <li>Measure Hall Voltage generated.</li>
-                <li>Analyze effect of magnetic field variation.</li>
-            </ul>
-
-        </div>
-
-    </div>
-
-    <!-- Observation Table -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Observation Table
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content">
-
-            <table class="obs-table">
-
-                <tr>
-                    <th>Magnetic Field</th>
-                    <th>Current</th>
-                    <th>Thickness</th>
-                    <th>Hall Voltage</th>
-                </tr>
-
-                <tr>
-                    <td>0.5 T</td>
-                    <td>2 A</td>
-                    <td>0.01 m</td>
-                    <td>0.1000 V</td>
-                </tr>
-
-                <tr>
-                    <td>1.0 T</td>
-                    <td>3 A</td>
-                    <td>0.02 m</td>
-                    <td>0.1500 V</td>
-                </tr>
-
-            </table>
-
-        </div>
-
-    </div>
-
-    <!-- Applications -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Real-Life Applications
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content">
-
-            <ul>
-                <li>Magnetic field sensors</li>
-                <li>Current sensing devices</li>
-                <li>Position sensing systems</li>
-                <li>Automobile sensors</li>
-            </ul>
-
-        </div>
-
-    </div>
-
-    <!-- Conclusion -->
-
-    <div class="lab-accordion">
-
-        <div class="lab-header">
-
-            Conclusion
-
-            <span class="arrow">▼</span>
-
-        </div>
-
-        <div class="lab-content">
-
-            <p>
-                The experiment successfully demonstrates Hall Effect and
-                shows the dependence of Hall Voltage on magnetic field,
-                current, and thickness of semiconductor.
-            </p>
-
-        </div>
-
-    </div>
+<div class="voltage-bottom">
+− Vₕ
+</div>
 
 </div>
 
-            <a href="index.html" class="back-btn">
-                ← Back to Homepage
-            </a>
+<!-- LIVE DATA -->
 
-        </div>
+<div class="live-data">
 
-    </div>
+<div class="data-card">
 
-    <script>
+<h4>
+Hall Voltage
+</h4>
 
-        const bField =
-        document.getElementById('bField');
+<p id="hallVoltage">
+0.100
+</p>
 
-        const current =
-        document.getElementById('current');
+</div>
 
-        const thickness =
-        document.getElementById('thickness');
+<div class="data-card">
 
-        const hallVoltage =
-        document.getElementById('hallVoltage');
+<h4>
+Hall Coefficient
+</h4>
 
-        function calculateHallVoltage(){
+<p id="hallCoeff">
+1.55×10⁵
+</p>
 
-            const B =
-            parseFloat(bField.value);
+</div>
 
-            const I =
-            parseFloat(current.value);
+<div class="data-card">
 
-            const t =
-            parseFloat(thickness.value);
+<h4>
+Carrier Type
+</h4>
 
-            const vh =
-            (B * I) / (1000 * t);
+<p id="carrierType">
+P-Type
+</p>
 
-            hallVoltage.textContent =
-            vh.toFixed(4);
+</div>
 
-        }
+</div>
 
-        bField.addEventListener(
-            'input',
-            calculateHallVoltage
-        );
+</div>
 
-        current.addEventListener(
-            'input',
-            calculateHallVoltage
-        );
+<!-- CONTROLS -->
 
-        thickness.addEventListener(
-            'input',
-            calculateHallVoltage
-        );
+<div class="control-panel">
 
-        calculateHallVoltage();
+<h3>
+Experimental Controls
+</h3>
 
-    </script>
+<!-- MAG FIELD -->
+
+<div class="slider-group">
+
+<label>
+Magnetic Field (B)
+<span id="bValue">0.5 T</span>
+</label>
+
+<input
+type="range"
+id="bSlider"
+min="0.1"
+max="2"
+step="0.1"
+value="0.5">
+
+<input
+type="number"
+id="bInput"
+class="manual-input"
+step="0.1"
+value="0.5">
+
+</div>
+
+<!-- CURRENT -->
+
+<div class="slider-group">
+
+<label>
+Current (I)
+<span id="currentValue">2 mA</span>
+</label>
+
+<input
+type="range"
+id="currentSlider"
+min="1"
+max="10"
+step="1"
+value="2">
+
+<input
+type="number"
+id="currentInput"
+class="manual-input"
+value="2">
+
+</div>
+
+<!-- THICKNESS -->
+
+<div class="slider-group">
+
+<label>
+Thickness (t)
+<span id="thicknessValue">0.5 mm</span>
+</label>
+
+<input
+type="range"
+id="thicknessSlider"
+min="0.1"
+max="1"
+step="0.1"
+value="0.5">
+
+<input
+type="number"
+id="thicknessInput"
+class="manual-input"
+step="0.1"
+value="0.5">
+
+</div>
+
+<!-- SAMPLE -->
+
+<div class="slider-group">
+
+<label>
+Semiconductor Type
+<span id="sampleValue">P-Type</span>
+</label>
+
+<select
+id="sampleSelect"
+class="manual-input">
+
+<option value="P-Type">
+P-Type
+</option>
+
+<option value="N-Type">
+N-Type
+</option>
+
+</select>
+
+</div>
+
+<!-- STATUS -->
+
+<div class="status-box">
+
+<h4>
+Simulation Status
+</h4>
+
+<p id="hallStatus">
+
+✓ Hall Voltage Successfully Generated
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TABS -->
+
+<div class="tabs-section">
+
+<div class="tab-buttons">
+
+<button class="tab-btn active"
+data-tab="aim">
+Aim
+</button>
+
+<button class="tab-btn"
+data-tab="apparatus">
+Apparatus
+</button>
+
+<button class="tab-btn"
+data-tab="theory">
+Theory
+</button>
+
+<button class="tab-btn"
+data-tab="procedure">
+Procedure
+</button>
+
+<button class="tab-btn"
+data-tab="formulaTab">
+Formula
+</button>
+
+<button class="tab-btn"
+data-tab="observation">
+Observation
+</button>
+
+<button class="tab-btn"
+data-tab="graph">
+Graph
+</button>
+
+<button class="tab-btn"
+data-tab="applications">
+Applications
+</button>
+
+<button class="tab-btn"
+data-tab="viva">
+Viva Questions
+</button>
+
+<button class="tab-btn"
+data-tab="conclusion">
+Conclusion
+</button>
+
+</div>
+
+<!-- AIM -->
+
+<div class="tab-content active"
+id="aim">
+
+<p>
+
+To demonstrate Hall Effect in semiconductors
+and determine Hall Voltage,
+Hall coefficient,
+charge carrier concentration,
+and type of semiconductor.
+
+</p>
+
+</div>
+
+<!-- APPARATUS -->
+
+<div class="tab-content"
+id="apparatus">
+
+<ul>
+
+<li>Hall Effect Setup</li>
+
+<li>Semiconductor Sample</li>
+
+<li>Electromagnet</li>
+
+<li>Gauss Meter</li>
+
+<li>Constant Current Power Supply</li>
+
+<li>Hall Probe</li>
+
+<li>Digital Voltmeter</li>
+
+</ul>
+
+</div>
+
+<!-- THEORY -->
+
+<div class="tab-content"
+id="theory">
+
+<p>
+
+When a semiconductor carrying current
+is placed inside a magnetic field,
+moving charge carriers experience
+Lorentz force.
+Due to this,
+electrons and holes accumulate
+on opposite faces of the sample,
+creating Hall Voltage across the material.
+
+</p>
+
+<br>
+
+<p>
+
+Hall Effect helps determine
+whether a semiconductor is
+P-Type or N-Type,
+along with charge carrier density
+and mobility.
+
+</p>
+
+</div>
+
+<!-- PROCEDURE -->
+
+<div class="tab-content"
+id="procedure">
+
+<ul>
+
+<li>
+Connect Hall Probe to Hall setup.
+</li>
+
+<li>
+Apply current through semiconductor.
+</li>
+
+<li>
+Switch ON electromagnet.
+</li>
+
+<li>
+Measure magnetic field using Gauss meter.
+</li>
+
+<li>
+Place Hall probe perpendicular to magnetic field.
+</li>
+
+<li>
+Observe Hall Voltage polarity.
+</li>
+
+<li>
+Determine semiconductor type.
+</li>
+
+</ul>
+
+</div>
+
+<!-- FORMULA -->
+
+<div class="tab-content"
+id="formulaTab">
+
+<p>
+
+Hall Voltage:
+Vₕ = (BI)/(nqt)
+
+</p>
+
+<br>
+
+<p>
+
+Hall Coefficient:
+Rₕ = 1/(nq)
+
+</p>
+
+<br>
+
+<p>
+
+Mobility:
+μ = σRₕ
+
+</p>
+
+</div>
+
+<!-- OBSERVATION -->
+
+<div class="tab-content"
+id="observation">
+
+<table>
+
+<tr>
+
+<th>B (Tesla)</th>
+<th>Current (mA)</th>
+<th>Thickness (mm)</th>
+<th>Hall Voltage</th>
+
+</tr>
+
+<tr>
+
+<td id="obsB">0.5</td>
+<td id="obsI">2</td>
+<td id="obsT">0.5</td>
+<td id="obsVH">0.100</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- GRAPH -->
+
+<div class="tab-content"
+id="graph">
+
+<p>
+
+Hall Voltage increases linearly
+with increase in current
+for constant magnetic field.
+
+</p>
+
+<br>
+
+<table>
+
+<tr>
+<th>Current (mA)</th>
+<th>Hall Voltage (mV)</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>11.2</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>22.6</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>34.3</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>45.2</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>57.3</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- APPLICATIONS -->
+
+<div class="tab-content"
+id="applications">
+
+<ul>
+
+<li>Magnetic Field Sensors</li>
+
+<li>Current Sensors</li>
+
+<li>Position Detection Systems</li>
+
+<li>Automotive Sensors</li>
+
+<li>Electronic Devices</li>
+
+<li>Industrial Automation</li>
+
+</ul>
+
+</div>
+
+<!-- VIVA -->
+
+<div class="tab-content"
+id="viva">
+
+<ul>
+
+<li>What is Hall Effect?</li>
+
+<li>What is Hall Coefficient?</li>
+
+<li>What is Lorentz Force?</li>
+
+<li>Why does Hall Voltage develop?</li>
+
+<li>What are majority carriers in P-Type semiconductor?</li>
+
+<li>How is semiconductor type identified?</li>
+
+<li>What is the use of Gauss meter?</li>
+
+<li>What happens if Hall coefficient is negative?</li>
+
+</ul>
+
+</div>
+
+<!-- CONCLUSION -->
+
+<div class="tab-content"
+id="conclusion">
+
+<p>
+
+Thus,
+Hall Effect in semiconductors
+was successfully studied,
+and Hall Voltage,
+Hall coefficient,
+and semiconductor type
+were determined.
+
+</p>
+
+</div>
+
+</div>
+
+<a href="index.html"
+class="back-btn">
+← Back to Homepage
+</a>
+
+</div>
+
+</div>
 
 <script>
 
-    const accordions =
-    document.querySelectorAll('.lab-accordion');
+/* ELEMENTS */
 
-    accordions.forEach((accordion)=>{
+const bSlider =
+document.getElementById('bSlider');
 
-        const header =
-        accordion.querySelector('.lab-header');
+const currentSlider =
+document.getElementById('currentSlider');
 
-        const content =
-        accordion.querySelector('.lab-content');
+const thicknessSlider =
+document.getElementById('thicknessSlider');
 
-        const arrow =
-        accordion.querySelector('.arrow');
+const sampleSelect =
+document.getElementById('sampleSelect');
 
-        header.addEventListener('click',()=>{
+const bInput =
+document.getElementById('bInput');
 
-            content.classList.toggle('active');
+const currentInput =
+document.getElementById('currentInput');
 
-            arrow.classList.toggle('rotate');
+const thicknessInput =
+document.getElementById('thicknessInput');
 
-        });
+const bValue =
+document.getElementById('bValue');
 
-    });
+const currentValue =
+document.getElementById('currentValue');
+
+const thicknessValue =
+document.getElementById('thicknessValue');
+
+const sampleValue =
+document.getElementById('sampleValue');
+
+const hallVoltage =
+document.getElementById('hallVoltage');
+
+const hallCoeff =
+document.getElementById('hallCoeff');
+
+const carrierType =
+document.getElementById('carrierType');
+
+const hallStatus =
+document.getElementById('hallStatus');
+
+/* OBS */
+
+const obsB =
+document.getElementById('obsB');
+
+const obsI =
+document.getElementById('obsI');
+
+const obsT =
+document.getElementById('obsT');
+
+const obsVH =
+document.getElementById('obsVH');
+
+/* UPDATE */
+
+function updateSimulation(){
+
+const B =
+parseFloat(bSlider.value);
+
+const I =
+parseFloat(currentSlider.value);
+
+const t =
+parseFloat(thicknessSlider.value);
+
+const sample =
+sampleSelect.value;
+
+/* DISPLAY */
+
+bValue.textContent =
+B + " T";
+
+currentValue.textContent =
+I + " mA";
+
+thicknessValue.textContent =
+t + " mm";
+
+sampleValue.textContent =
+sample;
+
+/* CALCULATION */
+
+const vh =
+(B * I) / (10 * t);
+
+hallVoltage.textContent =
+vh.toFixed(3);
+
+hallCoeff.textContent =
+(sample === "P-Type")
+?
+"1.55×10⁵"
+:
+"-1.55×10⁵";
+
+carrierType.textContent =
+sample;
+
+/* STATUS */
+
+hallStatus.innerHTML =
+"✓ " + sample +
+" Semiconductor Detected";
+
+/* OBS TABLE */
+
+obsB.textContent = B;
+obsI.textContent = I;
+obsT.textContent = t;
+obsVH.textContent = vh.toFixed(3);
+
+}
+
+/* SLIDERS */
+
+bSlider.addEventListener(
+'input',
+()=>{
+bInput.value = bSlider.value;
+updateSimulation();
+});
+
+currentSlider.addEventListener(
+'input',
+()=>{
+currentInput.value =
+currentSlider.value;
+updateSimulation();
+});
+
+thicknessSlider.addEventListener(
+'input',
+()=>{
+thicknessInput.value =
+thicknessSlider.value;
+updateSimulation();
+});
+
+/* INPUTS */
+
+bInput.addEventListener(
+'input',
+()=>{
+bSlider.value = bInput.value;
+updateSimulation();
+});
+
+currentInput.addEventListener(
+'input',
+()=>{
+currentSlider.value =
+currentInput.value;
+updateSimulation();
+});
+
+thicknessInput.addEventListener(
+'input',
+()=>{
+thicknessSlider.value =
+thicknessInput.value;
+updateSimulation();
+});
+
+sampleSelect.addEventListener(
+'change',
+updateSimulation
+);
+
+/* TABS */
+
+const tabButtons =
+document.querySelectorAll('.tab-btn');
+
+const tabContents =
+document.querySelectorAll('.tab-content');
+
+tabButtons.forEach(button=>{
+
+button.addEventListener(
+'click',
+()=>{
+
+tabButtons.forEach(btn=>
+btn.classList.remove('active')
+);
+
+tabContents.forEach(content=>
+content.classList.remove('active')
+);
+
+button.classList.add('active');
+
+document
+.getElementById(
+button.dataset.tab
+)
+.classList.add('active');
+
+});
+});
+
+updateSimulation();
 
 </script>
 
