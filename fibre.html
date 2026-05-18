@@ -9,7 +9,7 @@
 content="width=device-width, initial-scale=1.0">
 
 <title>
-Premium Hall Effect Virtual Lab
+Premium Optical Fibre Virtual Lab
 </title>
 
 <link rel="stylesheet" href="style.css">
@@ -27,400 +27,480 @@ rel="stylesheet">
 }
 
 body{
+
     font-family:'Poppins',sans-serif;
+
     background:#050816;
+
     color:white;
+
     overflow-x:hidden;
 }
 
 /* PAGE */
 
-.hall-page{
+.fibre-page{
+
     min-height:100vh;
+
     padding:100px 5% 80px;
+
     display:flex;
+
     justify-content:center;
 }
 
 /* MAIN BOX */
 
 .experiment-box{
+
     width:100%;
+
     max-width:1450px;
+
     background:rgba(255,255,255,0.05);
+
     border:1px solid rgba(255,255,255,0.08);
+
     border-radius:35px;
+
     padding:40px;
+
     backdrop-filter:blur(14px);
+
     box-shadow:0 0 50px rgba(0,255,255,0.08);
 }
 
 /* TITLE */
 
 .experiment-box h2{
+
     text-align:center;
+
     color:#00ffff;
+
     font-size:2.7rem;
+
     margin-bottom:18px;
 }
 
 .main-desc{
+
     text-align:center;
+
     color:#d8d8d8;
+
     max-width:950px;
+
     margin:auto;
+
     line-height:1.9;
 }
 
 .formula{
+
     margin-top:25px;
+
     text-align:center;
+
     color:#00ffff;
+
     font-size:1.2rem;
+
     font-weight:600;
 }
 
-/* TOP */
+/* TOP LAYOUT */
 
 .top-layout{
+
     margin-top:45px;
+
     display:grid;
+
     grid-template-columns:1.3fr 0.7fr;
+
     gap:25px;
 }
 
 /* SIMULATION */
 
 .simulation-panel{
+
     background:rgba(255,255,255,0.04);
+
     border:1px solid rgba(255,255,255,0.08);
+
     border-radius:30px;
+
     padding:25px;
 }
 
 .simulation-area{
+
     width:100%;
+
     height:430px;
+
     background:#08111f;
+
     border-radius:25px;
+
     position:relative;
+
     overflow:hidden;
+
     border:1px solid rgba(255,255,255,0.08);
 }
 
 /* GRID */
 
 .simulation-area::before{
+
     content:"";
+
     position:absolute;
+
     width:100%;
     height:100%;
+
     background-image:
     linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
     background-size:40px 40px;
 }
 
-/* SEMICONDUCTOR */
+/* FIBRE */
 
-.semiconductor{
+.fibre-core{
+
     position:absolute;
-    width:78%;
-    height:170px;
-    left:11%;
+
+    width:82%;
+
+    height:120px;
+
+    left:9%;
+
     top:50%;
+
     transform:translateY(-50%);
-    border-radius:30px;
+
+    border-radius:80px;
+
     background:
     linear-gradient(
     to right,
-    #1d4ed8,
-    #06b6d4
+    #00ffff,
+    #0066ff
     );
-    opacity:0.3;
+
+    opacity:0.25;
+
     box-shadow:
-    0 0 45px rgba(0,255,255,0.45);
+    0 0 40px rgba(0,255,255,0.5);
 }
 
-/* ELECTRONS */
+/* SVG */
 
-.electron{
+.laser-svg{
+
     position:absolute;
-    width:14px;
-    height:14px;
-    background:#00ffff;
-    border-radius:50%;
-    box-shadow:0 0 15px #00ffff;
-    animation:electronFlow linear infinite;
+
+    width:100%;
+    height:100%;
 }
 
-.e1{
-    top:42%;
-    left:-5%;
-    animation-duration:3s;
+.laser-path{
+
+    fill:none;
+
+    stroke:#ff004c;
+
+    stroke-width:5;
+
+    stroke-linecap:round;
+
+    stroke-linejoin:round;
+
+    filter:
+    drop-shadow(0 0 12px #ff004c);
+
+    stroke-dasharray:1500;
+
+    stroke-dashoffset:1500;
+
+    animation:
+    laserFlow 4s linear infinite;
 }
 
-.e2{
-    top:50%;
-    left:-15%;
-    animation-duration:4s;
-}
-
-.e3{
-    top:58%;
-    left:-10%;
-    animation-duration:5s;
-}
-
-.e4{
-    top:46%;
-    left:-25%;
-    animation-duration:3.5s;
-}
-
-.e5{
-    top:54%;
-    left:-30%;
-    animation-duration:4.5s;
-}
-
-@keyframes electronFlow{
-
-    from{
-        transform:translateX(0);
-    }
+@keyframes laserFlow{
 
     to{
-        transform:translateX(1300px);
+        stroke-dashoffset:0;
     }
 
 }
 
-/* MAGNETIC FIELD */
-
-.field{
-    position:absolute;
-    color:#ff004c;
-    font-size:2rem;
-    font-weight:bold;
-    animation:pulse 1.5s infinite;
-}
-
-.field-top{
-    top:20px;
-    left:50%;
-}
-
-.field-bottom{
-    bottom:20px;
-    left:50%;
-}
-
-@keyframes pulse{
-
-    0%{
-        opacity:0.5;
-    }
-
-    50%{
-        opacity:1;
-    }
-
-    100%{
-        opacity:0.5;
-    }
-
-}
-
-/* VOLTAGE */
-
-.voltage-top{
-    position:absolute;
-    top:100px;
-    right:80px;
-    color:#00ff99;
-    font-size:1.6rem;
-    font-weight:700;
-}
-
-.voltage-bottom{
-    position:absolute;
-    bottom:100px;
-    right:80px;
-    color:#ff004c;
-    font-size:1.6rem;
-    font-weight:700;
-}
-
-/* LIVE DATA */
+/* DATA */
 
 .live-data{
+
     margin-top:25px;
+
     display:grid;
+
     grid-template-columns:1fr 1fr 1fr;
+
     gap:20px;
 }
 
 .data-card{
+
     background:rgba(0,255,255,0.05);
+
     border:1px solid rgba(0,255,255,0.15);
+
     border-radius:22px;
+
     padding:24px;
+
     text-align:center;
 }
 
 .data-card h4{
+
     color:#00ffff;
+
     margin-bottom:10px;
+
     font-size:1rem;
 }
 
 .data-card p{
+
     font-size:1.4rem;
+
     color:white;
+
     font-weight:600;
 }
 
 /* CONTROL PANEL */
 
 .control-panel{
+
     background:rgba(255,255,255,0.04);
+
     border:1px solid rgba(255,255,255,0.08);
+
     border-radius:30px;
+
     padding:28px;
 }
 
 .control-panel h3{
+
     text-align:center;
+
     color:#00ffff;
+
     margin-bottom:25px;
 }
 
 .slider-group{
+
     margin-bottom:24px;
 }
 
 .slider-group label{
+
     display:flex;
+
     justify-content:space-between;
+
     margin-bottom:10px;
+
     color:#e2e2e2;
+
     font-size:0.95rem;
 }
 
 .slider-group input[type="range"]{
+
     width:100%;
+
     cursor:pointer;
 }
 
 .manual-input{
+
     margin-top:10px;
+
     width:100%;
+
     padding:12px;
+
     border:none;
+
     border-radius:14px;
+
     background:#111827;
+
     color:white;
+
     outline:none;
+
     font-size:1rem;
 }
 
 /* STATUS */
 
 .status-box{
+
     margin-top:28px;
+
     background:rgba(0,255,255,0.08);
+
     border:1px solid rgba(0,255,255,0.2);
+
     border-radius:22px;
+
     padding:22px;
+
     text-align:center;
 }
 
 .status-box h4{
+
     color:#00ffff;
+
     margin-bottom:10px;
 }
 
 .status-box p{
+
     color:white;
+
     line-height:1.7;
 }
 
 /* TABS */
 
 .tabs-section{
+
     margin-top:45px;
+
     background:rgba(255,255,255,0.04);
+
     border:1px solid rgba(255,255,255,0.08);
+
     border-radius:30px;
+
     padding:30px;
 }
 
 .tab-buttons{
+
     display:flex;
+
     flex-wrap:wrap;
+
     gap:12px;
+
     margin-bottom:25px;
 }
 
 .tab-btn{
+
     padding:12px 22px;
+
     border:none;
+
     border-radius:30px;
+
     background:#101826;
+
     color:white;
+
     cursor:pointer;
+
     transition:0.3s;
 }
 
 .tab-btn.active{
+
     background:#00ffff;
+
     color:black;
+
     font-weight:600;
 }
 
 .tab-content{
+
     display:none;
+
     color:#d8d8d8;
+
     line-height:1.9;
 }
 
 .tab-content.active{
+
     display:block;
 }
 
 .tab-content ul{
+
     padding-left:20px;
 }
 
 .tab-content table{
+
     width:100%;
+
     border-collapse:collapse;
+
     margin-top:15px;
 }
 
 .tab-content th,
 .tab-content td{
+
     border:1px solid rgba(255,255,255,0.1);
+
     padding:12px;
+
     text-align:center;
 }
 
 /* BACK BUTTON */
 
 .back-btn{
+
     margin-top:40px;
+
     display:inline-block;
+
     padding:14px 28px;
+
     background:#00ffff;
+
     color:black;
+
     border-radius:30px;
+
     text-decoration:none;
+
     font-weight:600;
+
     transition:0.3s;
 }
 
 .back-btn:hover{
+
     transform:translateY(-4px);
 }
 
@@ -429,6 +509,7 @@ body{
 @media(max-width:1100px){
 
     .top-layout{
+
         grid-template-columns:1fr;
     }
 
@@ -437,22 +518,27 @@ body{
 @media(max-width:768px){
 
     .experiment-box{
+
         padding:22px;
     }
 
     .experiment-box h2{
+
         font-size:2rem;
     }
 
     .simulation-area{
+
         height:300px;
     }
 
     .live-data{
+
         grid-template-columns:1fr;
     }
 
     .tab-buttons{
+
         justify-content:center;
     }
 
@@ -464,27 +550,27 @@ body{
 
 <body>
 
-<div class="hall-page">
+<div class="fibre-page">
 
 <div class="experiment-box">
 
 <h2>
-Hall Effect Virtual Lab
+Optical Fibre Numerical Aperture Simulation
 </h2>
 
 <p class="main-desc">
 
-Interactive Engineering Physics Virtual Laboratory
-to study Hall Effect in semiconductors,
-Hall Voltage generation,
-carrier type identification,
-and the effect of magnetic field
-on moving charge carriers.
+Interactive Virtual Engineering Physics Laboratory
+experiment to study Numerical Aperture,
+Acceptance Angle,
+and Total Internal Reflection
+inside Optical Fibre Cable using
+real-time scientific visualization.
 
 </p>
 
 <div class="formula">
-Vₕ = (B × I) / (nqt)
+NA = √(n₁² − n₂²)
 </div>
 
 <!-- TOP -->
@@ -497,29 +583,28 @@ Vₕ = (B × I) / (nqt)
 
 <div class="simulation-area">
 
-<div class="semiconductor"></div>
+<div class="fibre-core"></div>
 
-<div class="electron e1"></div>
-<div class="electron e2"></div>
-<div class="electron e3"></div>
-<div class="electron e4"></div>
-<div class="electron e5"></div>
+<svg
+class="laser-svg"
+viewBox="0 0 1000 400">
 
-<div class="field field-top">
-↑ B
-</div>
+<polyline
+id="laserPath"
+class="laser-path"
+points="
+120,200
+220,150
+340,250
+460,150
+580,250
+700,150
+820,250
+940,150
+"
+/>
 
-<div class="field field-bottom">
-↑ B
-</div>
-
-<div class="voltage-top">
-+ Vₕ
-</div>
-
-<div class="voltage-bottom">
-− Vₕ
-</div>
+</svg>
 
 </div>
 
@@ -530,11 +615,11 @@ Vₕ = (B × I) / (nqt)
 <div class="data-card">
 
 <h4>
-Hall Voltage
+Critical Angle
 </h4>
 
-<p id="hallVoltage">
-0.100
+<p id="criticalAngle">
+69°
 </p>
 
 </div>
@@ -542,11 +627,11 @@ Hall Voltage
 <div class="data-card">
 
 <h4>
-Hall Coefficient
+Numerical Aperture
 </h4>
 
-<p id="hallCoeff">
-1.55×10⁵
+<p id="naValue">
+0.54
 </p>
 
 </div>
@@ -554,11 +639,11 @@ Hall Coefficient
 <div class="data-card">
 
 <h4>
-Carrier Type
+Acceptance Angle
 </h4>
 
-<p id="carrierType">
-P-Type
+<p id="acceptanceAngle">
+32°
 </p>
 
 </div>
@@ -575,105 +660,103 @@ P-Type
 Experimental Controls
 </h3>
 
-<!-- MAG FIELD -->
+<!-- ANGLE -->
 
 <div class="slider-group">
 
 <label>
-Magnetic Field (B)
-<span id="bValue">0.5 T</span>
+Incident Angle
+<span id="angleValue">45°</span>
 </label>
 
 <input
 type="range"
-id="bSlider"
-min="0.1"
-max="2"
-step="0.1"
-value="0.5">
+id="angleSlider"
+min="0"
+max="90"
+value="45">
 
 <input
 type="number"
-id="bInput"
+id="angleInput"
 class="manual-input"
-step="0.1"
-value="0.5">
+value="45">
 
 </div>
 
-<!-- CURRENT -->
+<!-- CORE -->
 
 <div class="slider-group">
 
 <label>
-Current (I)
-<span id="currentValue">2 mA</span>
+Core RI (n₁)
+<span id="coreValue">1.50</span>
 </label>
 
 <input
 type="range"
-id="currentSlider"
-min="1"
-max="10"
-step="1"
-value="2">
+id="coreSlider"
+min="1.40"
+max="1.70"
+step="0.01"
+value="1.50">
 
 <input
 type="number"
-id="currentInput"
+id="coreInput"
 class="manual-input"
-value="2">
+step="0.01"
+value="1.50">
 
 </div>
 
-<!-- THICKNESS -->
+<!-- CLADDING -->
 
 <div class="slider-group">
 
 <label>
-Thickness (t)
-<span id="thicknessValue">0.5 mm</span>
+Cladding RI (n₂)
+<span id="claddingValue">1.40</span>
 </label>
 
 <input
 type="range"
-id="thicknessSlider"
-min="0.1"
-max="1"
-step="0.1"
-value="0.5">
+id="claddingSlider"
+min="1.30"
+max="1.60"
+step="0.01"
+value="1.40">
 
 <input
 type="number"
-id="thicknessInput"
+id="claddingInput"
 class="manual-input"
-step="0.1"
-value="0.5">
+step="0.01"
+value="1.40">
 
 </div>
 
-<!-- SAMPLE -->
+<!-- INTENSITY -->
 
 <div class="slider-group">
 
 <label>
-Semiconductor Type
-<span id="sampleValue">P-Type</span>
+Laser Intensity
+<span id="intensityValue">80%</span>
 </label>
 
-<select
-id="sampleSelect"
-class="manual-input">
+<input
+type="range"
+id="intensitySlider"
+min="0"
+max="100"
+value="80">
 
-<option value="P-Type">
-P-Type
-</option>
-
-<option value="N-Type">
-N-Type
-</option>
-
-</select>
+<input
+type="number"
+id="intensityInput"
+class="manual-input"
+value="80">
 
 </div>
 
@@ -685,9 +768,9 @@ N-Type
 Simulation Status
 </h4>
 
-<p id="hallStatus">
+<p id="tirStatus">
 
-✓ Hall Voltage Successfully Generated
+✓ Total Internal Reflection Active
 
 </p>
 
@@ -734,11 +817,6 @@ Observation
 </button>
 
 <button class="tab-btn"
-data-tab="graph">
-Graph
-</button>
-
-<button class="tab-btn"
 data-tab="applications">
 Applications
 </button>
@@ -762,11 +840,9 @@ id="aim">
 
 <p>
 
-To demonstrate Hall Effect in semiconductors
-and determine Hall Voltage,
-Hall coefficient,
-charge carrier concentration,
-and type of semiconductor.
+To determine the Numerical Aperture
+and Acceptance Angle
+of a given Optical Fibre Cable.
 
 </p>
 
@@ -779,19 +855,19 @@ id="apparatus">
 
 <ul>
 
-<li>Hall Effect Setup</li>
+<li>He-Ne Gas Laser</li>
 
-<li>Semiconductor Sample</li>
+<li>Optical Fibre Cable (OFC)</li>
 
-<li>Electromagnet</li>
+<li>Constant Power Supply</li>
 
-<li>Gauss Meter</li>
+<li>Fibre Stand</li>
 
-<li>Constant Current Power Supply</li>
+<li>Light Detector</li>
 
-<li>Hall Probe</li>
+<li>Laser Concentrator</li>
 
-<li>Digital Voltmeter</li>
+<li>Screen with mm scale</li>
 
 </ul>
 
@@ -804,14 +880,16 @@ id="theory">
 
 <p>
 
-When a semiconductor carrying current
-is placed inside a magnetic field,
-moving charge carriers experience
-Lorentz force.
-Due to this,
-electrons and holes accumulate
-on opposite faces of the sample,
-creating Hall Voltage across the material.
+Optical fibres work on the principle
+of Total Internal Reflection (TIR).
+The refractive index of the core (n₁)
+is greater than the refractive index
+of cladding (n₂).
+When light travels from denser medium
+to rarer medium at an angle greater
+than the critical angle,
+the light gets reflected internally
+and propagates through the fibre core.
 
 </p>
 
@@ -819,11 +897,13 @@ creating Hall Voltage across the material.
 
 <p>
 
-Hall Effect helps determine
-whether a semiconductor is
-P-Type or N-Type,
-along with charge carrier density
-and mobility.
+The Numerical Aperture (NA)
+defines the light gathering capability
+of the optical fibre,
+while Acceptance Angle represents
+the maximum angle at which
+light can enter the fibre
+and still propagate through it.
 
 </p>
 
@@ -837,31 +917,31 @@ id="procedure">
 <ul>
 
 <li>
-Connect Hall Probe to Hall setup.
+Connect He-Ne laser source to power supply.
 </li>
 
 <li>
-Apply current through semiconductor.
+Align optical fibre with laser beam.
 </li>
 
 <li>
-Switch ON electromagnet.
+Adjust refractive index values.
 </li>
 
 <li>
-Measure magnetic field using Gauss meter.
+Observe laser propagation through fibre.
 </li>
 
 <li>
-Place Hall probe perpendicular to magnetic field.
+Measure spot diameter and screen distance.
 </li>
 
 <li>
-Observe Hall Voltage polarity.
+Calculate Numerical Aperture.
 </li>
 
 <li>
-Determine semiconductor type.
+Study Total Internal Reflection behavior.
 </li>
 
 </ul>
@@ -875,8 +955,8 @@ id="formulaTab">
 
 <p>
 
-Hall Voltage:
-Vₕ = (BI)/(nqt)
+Critical Angle:
+θc = sin⁻¹(n₂ / n₁)
 
 </p>
 
@@ -884,8 +964,8 @@ Vₕ = (BI)/(nqt)
 
 <p>
 
-Hall Coefficient:
-Rₕ = 1/(nq)
+Acceptance Angle:
+θa = sin⁻¹(√(n₁² − n₂²))
 
 </p>
 
@@ -893,8 +973,8 @@ Rₕ = 1/(nq)
 
 <p>
 
-Mobility:
-μ = σRₕ
+Numerical Aperture:
+NA = √(n₁² − n₂²)
 
 </p>
 
@@ -909,71 +989,20 @@ id="observation">
 
 <tr>
 
-<th>B (Tesla)</th>
-<th>Current (mA)</th>
-<th>Thickness (mm)</th>
-<th>Hall Voltage</th>
+<th>n₁</th>
+<th>n₂</th>
+<th>NA</th>
+<th>Critical Angle</th>
 
 </tr>
 
 <tr>
 
-<td id="obsB">0.5</td>
-<td id="obsI">2</td>
-<td id="obsT">0.5</td>
-<td id="obsVH">0.100</td>
+<td id="obsN1">1.50</td>
+<td id="obsN2">1.40</td>
+<td id="obsNA">0.54</td>
+<td id="obsCA">69°</td>
 
-</tr>
-
-</table>
-
-</div>
-
-<!-- GRAPH -->
-
-<div class="tab-content"
-id="graph">
-
-<p>
-
-Hall Voltage increases linearly
-with increase in current
-for constant magnetic field.
-
-</p>
-
-<br>
-
-<table>
-
-<tr>
-<th>Current (mA)</th>
-<th>Hall Voltage (mV)</th>
-</tr>
-
-<tr>
-<td>1</td>
-<td>11.2</td>
-</tr>
-
-<tr>
-<td>2</td>
-<td>22.6</td>
-</tr>
-
-<tr>
-<td>3</td>
-<td>34.3</td>
-</tr>
-
-<tr>
-<td>4</td>
-<td>45.2</td>
-</tr>
-
-<tr>
-<td>5</td>
-<td>57.3</td>
 </tr>
 
 </table>
@@ -987,17 +1016,17 @@ id="applications">
 
 <ul>
 
-<li>Magnetic Field Sensors</li>
+<li>Optical Fibre Communication</li>
 
-<li>Current Sensors</li>
+<li>Internet Networking</li>
 
-<li>Position Detection Systems</li>
+<li>Medical Endoscopy</li>
 
-<li>Automotive Sensors</li>
+<li>Military Communication</li>
 
-<li>Electronic Devices</li>
+<li>Optical Sensors</li>
 
-<li>Industrial Automation</li>
+<li>High Speed Data Transmission</li>
 
 </ul>
 
@@ -1010,21 +1039,21 @@ id="viva">
 
 <ul>
 
-<li>What is Hall Effect?</li>
+<li>What is Total Internal Reflection?</li>
 
-<li>What is Hall Coefficient?</li>
+<li>Define Numerical Aperture.</li>
 
-<li>What is Lorentz Force?</li>
+<li>What is Acceptance Angle?</li>
 
-<li>Why does Hall Voltage develop?</li>
+<li>Why is laser used in this experiment?</li>
 
-<li>What are majority carriers in P-Type semiconductor?</li>
+<li>What is the role of cladding?</li>
 
-<li>How is semiconductor type identified?</li>
+<li>What are applications of optical fibres?</li>
 
-<li>What is the use of Gauss meter?</li>
+<li>What are conditions for TIR?</li>
 
-<li>What happens if Hall coefficient is negative?</li>
+<li>How does refractive index affect NA?</li>
 
 </ul>
 
@@ -1038,12 +1067,11 @@ id="conclusion">
 <p>
 
 Thus,
-Hall Effect in semiconductors
-was successfully studied,
-and Hall Voltage,
-Hall coefficient,
-and semiconductor type
-were determined.
+the Numerical Aperture
+and Acceptance Angle
+of Optical Fibre Cable
+were successfully studied
+using Total Internal Reflection.
 
 </p>
 
@@ -1064,182 +1092,247 @@ class="back-btn">
 
 /* ELEMENTS */
 
-const bSlider =
-document.getElementById('bSlider');
+const angleSlider =
+document.getElementById('angleSlider');
 
-const currentSlider =
-document.getElementById('currentSlider');
+const coreSlider =
+document.getElementById('coreSlider');
 
-const thicknessSlider =
-document.getElementById('thicknessSlider');
+const claddingSlider =
+document.getElementById('claddingSlider');
 
-const sampleSelect =
-document.getElementById('sampleSelect');
+const intensitySlider =
+document.getElementById('intensitySlider');
 
-const bInput =
-document.getElementById('bInput');
+const angleInput =
+document.getElementById('angleInput');
 
-const currentInput =
-document.getElementById('currentInput');
+const coreInput =
+document.getElementById('coreInput');
 
-const thicknessInput =
-document.getElementById('thicknessInput');
+const claddingInput =
+document.getElementById('claddingInput');
 
-const bValue =
-document.getElementById('bValue');
+const intensityInput =
+document.getElementById('intensityInput');
 
-const currentValue =
-document.getElementById('currentValue');
+const angleValue =
+document.getElementById('angleValue');
 
-const thicknessValue =
-document.getElementById('thicknessValue');
+const coreValue =
+document.getElementById('coreValue');
 
-const sampleValue =
-document.getElementById('sampleValue');
+const claddingValue =
+document.getElementById('claddingValue');
 
-const hallVoltage =
-document.getElementById('hallVoltage');
+const intensityValue =
+document.getElementById('intensityValue');
 
-const hallCoeff =
-document.getElementById('hallCoeff');
+const criticalAngle =
+document.getElementById('criticalAngle');
 
-const carrierType =
-document.getElementById('carrierType');
+const naValue =
+document.getElementById('naValue');
 
-const hallStatus =
-document.getElementById('hallStatus');
+const acceptanceAngle =
+document.getElementById('acceptanceAngle');
 
-/* OBS */
+const tirStatus =
+document.getElementById('tirStatus');
 
-const obsB =
-document.getElementById('obsB');
+const laserPath =
+document.getElementById('laserPath');
 
-const obsI =
-document.getElementById('obsI');
+/* OBSERVATION */
 
-const obsT =
-document.getElementById('obsT');
+const obsN1 =
+document.getElementById('obsN1');
 
-const obsVH =
-document.getElementById('obsVH');
+const obsN2 =
+document.getElementById('obsN2');
+
+const obsNA =
+document.getElementById('obsNA');
+
+const obsCA =
+document.getElementById('obsCA');
 
 /* UPDATE */
 
 function updateSimulation(){
 
-const B =
-parseFloat(bSlider.value);
+const angle =
+parseFloat(angleSlider.value);
 
-const I =
-parseFloat(currentSlider.value);
+const n1 =
+parseFloat(coreSlider.value);
 
-const t =
-parseFloat(thicknessSlider.value);
+const n2 =
+parseFloat(claddingSlider.value);
 
-const sample =
-sampleSelect.value;
+const intensity =
+parseFloat(intensitySlider.value);
 
-/* DISPLAY */
+/* VALUES */
 
-bValue.textContent =
-B + " T";
+angleValue.textContent =
+angle + "°";
 
-currentValue.textContent =
-I + " mA";
+coreValue.textContent =
+n1.toFixed(2);
 
-thicknessValue.textContent =
-t + " mm";
+claddingValue.textContent =
+n2.toFixed(2);
 
-sampleValue.textContent =
-sample;
+intensityValue.textContent =
+intensity + "%";
 
-/* CALCULATION */
+/* CALCULATIONS */
 
-const vh =
-(B * I) / (10 * t);
+const na =
+Math.sqrt((n1*n1)-(n2*n2));
 
-hallVoltage.textContent =
-vh.toFixed(3);
+naValue.textContent =
+na.toFixed(3);
 
-hallCoeff.textContent =
-(sample === "P-Type")
-?
-"1.55×10⁵"
-:
-"-1.55×10⁵";
+const critical =
+Math.asin(n2/n1)
+* (180/Math.PI);
 
-carrierType.textContent =
-sample;
+criticalAngle.textContent =
+critical.toFixed(2) + "°";
+
+const acceptance =
+Math.asin(na)
+* (180/Math.PI);
+
+acceptanceAngle.textContent =
+acceptance.toFixed(2) + "°";
 
 /* STATUS */
 
-hallStatus.innerHTML =
-"✓ " + sample +
-" Semiconductor Detected";
+if(angle > critical){
 
-/* OBS TABLE */
-
-obsB.textContent = B;
-obsI.textContent = I;
-obsT.textContent = t;
-obsVH.textContent = vh.toFixed(3);
+tirStatus.innerHTML =
+"✓ Total Internal Reflection Active";
 
 }
 
-/* SLIDERS */
+else{
 
-bSlider.addEventListener(
-'input',
-()=>{
-bInput.value = bSlider.value;
-updateSimulation();
-});
+tirStatus.innerHTML =
+"⚠ Light Escaping Fibre";
 
-currentSlider.addEventListener(
-'input',
-()=>{
-currentInput.value =
-currentSlider.value;
-updateSimulation();
-});
+}
 
-thicknessSlider.addEventListener(
-'input',
-()=>{
-thicknessInput.value =
-thicknessSlider.value;
-updateSimulation();
-});
+/* LASER */
 
-/* INPUTS */
-
-bInput.addEventListener(
-'input',
-()=>{
-bSlider.value = bInput.value;
-updateSimulation();
-});
-
-currentInput.addEventListener(
-'input',
-()=>{
-currentSlider.value =
-currentInput.value;
-updateSimulation();
-});
-
-thicknessInput.addEventListener(
-'input',
-()=>{
-thicknessSlider.value =
-thicknessInput.value;
-updateSimulation();
-});
-
-sampleSelect.addEventListener(
-'change',
-updateSimulation
+const bounce =
+Math.min(
+70,
+30 + (angle*0.7)
 );
+
+laserPath.setAttribute(
+'points',
+`
+120,200
+220,${200-bounce}
+340,${200+bounce}
+460,${200-bounce}
+580,${200+bounce}
+700,${200-bounce}
+820,${200+bounce}
+940,${200-bounce}
+`
+);
+
+laserPath.style.opacity =
+intensity/100;
+
+/* OBS TABLE */
+
+obsN1.textContent =
+n1.toFixed(2);
+
+obsN2.textContent =
+n2.toFixed(2);
+
+obsNA.textContent =
+na.toFixed(3);
+
+obsCA.textContent =
+critical.toFixed(1) + "°";
+
+}
+
+/* SLIDER EVENTS */
+
+angleSlider.addEventListener(
+'input',
+()=>{
+angleInput.value =
+angleSlider.value;
+updateSimulation();
+});
+
+coreSlider.addEventListener(
+'input',
+()=>{
+coreInput.value =
+coreSlider.value;
+updateSimulation();
+});
+
+claddingSlider.addEventListener(
+'input',
+()=>{
+claddingInput.value =
+claddingSlider.value;
+updateSimulation();
+});
+
+intensitySlider.addEventListener(
+'input',
+()=>{
+intensityInput.value =
+intensitySlider.value;
+updateSimulation();
+});
+
+/* INPUT EVENTS */
+
+angleInput.addEventListener(
+'input',
+()=>{
+angleSlider.value =
+angleInput.value;
+updateSimulation();
+});
+
+coreInput.addEventListener(
+'input',
+()=>{
+coreSlider.value =
+coreInput.value;
+updateSimulation();
+});
+
+claddingInput.addEventListener(
+'input',
+()=>{
+claddingSlider.value =
+claddingInput.value;
+updateSimulation();
+});
+
+intensityInput.addEventListener(
+'input',
+()=>{
+intensitySlider.value =
+intensityInput.value;
+updateSimulation();
+});
 
 /* TABS */
 
